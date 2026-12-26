@@ -1,5 +1,4 @@
 'use client';
-import { AccountArea } from '@/components/AccountArea';
 import { Header, Footer } from '@/components/Layout';
 import { usePathname } from 'next/navigation';
 import { uiStringsFor } from '@/lib/ui-strings';
@@ -12,7 +11,7 @@ export function SiteHeader({config}:Props){
  return <><a className="skip" href="#main">{t.skip}</a>
  <Header menuLabel={t.menu} brand={<a href="/" className="wordmark">{config.brandLogo&&<img alt="" width={42} height={42} src={config.brandLogo}/>}{config.brandName}</a>}
  links={config.nav.map(link=><a key={link.href} href={link.href} aria-current={link.href===currentPath?'page':undefined}>{link.label}</a>)}
- actions={<AccountArea/>}/></>
+ /></>
 }
 export function SiteFooter({config}:Props){
  const t=uiStringsFor(config.language);
