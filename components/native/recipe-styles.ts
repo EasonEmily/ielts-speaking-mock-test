@@ -1,0 +1,6 @@
+// The site's own visual recipe, written by the design stage and owned by the
+// site's engineer from then on. PageRenderer links it in every page's <head>.
+// The page's geometry is the platform's layout kit (app/frame.css); the site's
+// look is this recipe and the styles its engineer writes. Rules that fetch,
+// execute or cover the page are not allowed in it.
+export const recipeStyles: string = ":root{--background:#83e3dc;--text:#102f39;--accent:#b41449;--surface:#fff;--surface-alt:#def7f4;--on-accent:#fff;--line:#126262;--radius:24px}body{background:var(--background);color:var(--text);font-family:'Public Sans',Arial,sans-serif}h1,h2,h3{font-family:'Zilla Slab',Georgia,serif;font-weight:700;text-wrap:balance}.ss-tool{background:white;border:none;border-radius:var(--radius)}.ss-primary{background:var(--accent);color:white;border-radius:12px}.ss-primary:hover{background:#971039}.ss-primary:active{background:#740b2d;transform:translateY(2px)}:focus-visible{outline:3px solid #102f39;outline-offset:3px}button:disabled,[aria-disabled=true]{opacity:.55}select,input,textarea,.ss-secondary{border:2px solid var(--line);background:white;color:var(--text);border-radius:12px}select:hover,input:hover,textarea:hover,.ss-secondary:hover{border-color:#102f39;background:#def7f4}button:active{transform:translateY(2px)}";

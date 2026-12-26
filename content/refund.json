@@ -1,0 +1,40 @@
+{
+  "title": "Ielts Speaking Mock Test | Refund Policy",
+  "description": "Find out how to request a refund for Review Plus and what details to include about the charge.",
+  "h1": "Refund Policy",
+  "heroText": "If you were charged for Review Plus and want a refund, you can ask us to review the charge. This policy does not limit any refund rights you have under applicable law.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "request-a-refund",
+      "title": "Request a refund",
+      "body": "Use the [contact form](/contact/) and include the purchase email, charge date and reason for the request. Do not send your full card number or password."
+    },
+    {
+      "id": "paid-access",
+      "title": "Check a paid charge",
+      "body": "Compare the charge with your receipt and the [Review Plus billing options](/pricing/). If we cannot deliver what you paid for, we will refund that payment."
+    },
+    {
+      "id": "site-operator",
+      "title": "Who handles requests",
+      "body": "Ielts Speaking Mock Test is an independent site run by its owner and is not affiliated with IELTS or its test providers."
+    },
+    {
+      "id": "free-practice",
+      "title": "Practice without a subscription",
+      "body": "You can still use the [free speaking practice](/) to work through original practice questions and retry an answer."
+    },
+    {
+      "id": "renewals",
+      "title": "Prevent another charge",
+      "body": "A refund request does not cancel your subscription. If you also want to stop future charges, say so when you write to us."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://site.example/refund/",
+    "name": "Refund Policy"
+  }
+}

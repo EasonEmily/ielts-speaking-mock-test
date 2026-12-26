@@ -1,0 +1,9 @@
+{
+  "available": [
+    "/images/entities/sessions-available-for-review.svg",
+    "/images/entities/add-completed-tests-to-history.svg",
+    "/images/entities/find-a-past-answer-by-date-test-set-or-question.svg",
+    "/images/entities/export-a-single-session-review.svg"
+  ],
+  "missing": []
+}

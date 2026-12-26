@@ -1,0 +1,36 @@
+{
+  "title": "Ielts Speaking Mock Test | Cookie Policy",
+  "description": "Understand how browser settings affect your practice and how to manage cookies and site data.",
+  "h1": "Cookie Policy",
+  "heroText": "Cookies and microphone access are managed separately. Check your browser’s microphone permission before you record your answers.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "browser-data",
+      "title": "Manage browser data",
+      "body": "Open your browser’s site data settings to see which cookies and other data it lists for this site. You can remove those entries without clearing data for other websites; if you are signed in, this may sign you out."
+    },
+    {
+      "id": "microphone-access",
+      "title": "Manage microphone access",
+      "body": "If you only want to read the Part 2 cue card and follow the timer, leave the microphone off. You can revoke microphone access in your browser’s site permissions.",
+      "items": [
+        {
+          "title": "Recordings and personal data",
+          "body": "See the [Privacy Policy](/privacy/) for how recordings and personal data are handled."
+        }
+      ]
+    },
+    {
+      "id": "site-operator",
+      "title": "Who runs the site",
+      "body": "Ielts Speaking Mock Test is an independent site run by its owner and is not affiliated with IELTS or its test providers."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://site.example/cookies/",
+    "name": "Cookie Policy"
+  }
+}

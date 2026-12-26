@@ -1,0 +1,56 @@
+{
+  "title": "Ielts Speaking Mock Test | Privacy Policy",
+  "description": "See how microphone recordings, account details and payments are handled and how to make a privacy request.",
+  "h1": "Privacy policy",
+  "heroText": "This policy explains what stays in your browser and what information is processed when you sign in or pay.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "practice-data",
+      "title": "Recordings and settings",
+      "body": "Your browser processes your microphone recordings and practice settings on your device. The site does not receive your audio; any practice material you save stays on your device."
+    },
+    {
+      "id": "account-data",
+      "title": "Sign-in and payments",
+      "body": "Our sign-in provider processes your account email for access, purchases, receipts and account notices. We keep account information while your account is open and delete it on request, subject to applicable law.",
+      "items": [
+        {
+          "title": "Card details",
+          "body": "The hosted payment provider holds your payment details; this site does not collect or store card numbers. See [pricing and billing](/pricing/) and the [terms of use](/terms/)."
+        },
+        {
+          "title": "Contact messages",
+          "body": "If you write to the site, it keeps the details you send so the owner can respond and handle your request."
+        }
+      ]
+    },
+    {
+      "id": "your-choices",
+      "title": "Your privacy choices",
+      "body": "Use the [contact form](/contact/) to request access to, correction of, or deletion of personal information. For browser storage and how to clear it, see the [cookie policy](/cookies/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Privacy",
+            "item": "https://site.example/privacy/"
+          }
+        ]
+      }
+    ]
+  }
+}

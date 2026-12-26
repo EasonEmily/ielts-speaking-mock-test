@@ -1,0 +1,16 @@
+{
+  "name": "Ielts Speaking Mock Test",
+  "short_name": "Ielts Speaking Mock Test",
+  "description": "Practice all three IELTS Speaking parts, play back each answer, and record a second take to compare. No sign-in needed to practice.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#83e3dc",
+  "theme_color": "#83e3dc",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

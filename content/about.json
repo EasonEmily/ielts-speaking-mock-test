@@ -1,0 +1,46 @@
+{
+  "title": "Ielts Speaking Mock Test | About",
+  "description": "See who runs this independent speaking practice tool and how it pairs each recording with its question.",
+  "h1": "About Ielts Speaking Mock Test",
+  "heroText": "This site is for IELTS candidates who want to rehearse aloud when they don’t have a practice partner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How recordings are made",
+      "body": "Your browser takes audio from your microphone and pairs each clip with the prompt you answered. [Practise with a prompt set](/) in a browser that can record microphone audio, or read [what stays on your device](/privacy/)."
+    },
+    {
+      "id": "scope",
+      "title": "Practice, not assessment",
+      "body": "The questions are written for rehearsal, not taken from live exams. The tool leaves feedback to your own listening rather than assigning a band score."
+    },
+    {
+      "id": "ownership",
+      "title": "Who runs the site",
+      "body": "Ielts Speaking Mock Test is an independent site run by its owner and is not affiliated with IELTS or its test providers. [Contact the site](/contact/) with questions about the prompts or recordings."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "About",
+            "item": "https://site.example/about/"
+          }
+        ]
+      }
+    ]
+  }
+}
