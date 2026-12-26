@@ -196,14 +196,27 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+import {handleShipsiteAuth} from './lib/shipsite-auth.mjs';
+import {handleShipsiteRelay} from './lib/shipsite-relay.mjs';
+import {siteApi} from './backend/site.mjs';
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const api = await handleShipsiteAuth(request,env) ?? await handleShipsiteRelay(request,env);
+    if(api) return api;
+    // The bridge handler returns null before its bindings arrive.
+    const path = new URL(request.url).pathname;
+    if(path === '/api/auth/config' && request.method==='GET') return Response.json({sign_in_ready:false, unified_broker:true},{headers:{'Cache-Control':'no-store'}});
+    if(path === '/api/auth/me' && request.method==='GET') return Response.json({signedIn:false},{headers:{'Cache-Control':'no-store'}});
+    if(path === '/api/auth/logout' && request.method==='POST') return Response.json({ok:true});
+    if(path === '/api/auth/google/start'||path === '/api/auth/google/callback') return request.headers.get('accept')?.includes('text/html') ? Response.redirect(new URL('/?sign_in=unavailable',request.url),302) : Response.json({error:'api_key_missing'},{status:503});
+    if(path.startsWith('/api/')) return await siteApi(request,env) ?? Response.json({error:'not_found'},{status:404});
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
+    if (env.SHIPSITE_ENVIRONMENT === 'preview') headers.set('X-Robots-Tag','noindex, nofollow');
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
     // The assets layer answers a miss (404) with no Content-Type header at

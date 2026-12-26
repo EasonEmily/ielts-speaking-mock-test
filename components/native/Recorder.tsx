@@ -1,0 +1,102 @@
+'use client';
+import {useEffect,useRef,useState} from 'react';
+import {PrimaryAction,ToolFrame} from '@/components/Layout';
+import type {UiStrings} from '@/lib/ui-strings';
+import {decodeTake,type Take} from './audio';
+
+function clock(seconds:number){return `${Math.floor(seconds/60)}:${String(Math.floor(seconds%60)).padStart(2,'0')}`}
+function halt(){document.querySelectorAll<HTMLAudioElement>('.practice audio, .example audio').forEach(a=>a.pause())}
+function Player({take,second,longest,u,fail,busy}:{take:Take;second:boolean;longest:number;u:UiStrings;fail:()=>void;busy:boolean}){
+ const audio=useRef<HTMLAudioElement>(null);
+ const [playing,play]=useState(false),[time,seek]=useState(0);
+ const label=second?(playing?u.pauseSecond:u.playSecond):(playing?u.pauseFirst:u.playFirst);
+ async function toggle(){const a=audio.current!;if(a.paused){halt();try{await a.play()}catch{fail()}}else a.pause()}
+ return <div className="take" data-take={second?'second':'first'}>
+  <audio ref={audio} src={take.url} preload="auto" onPlaying={()=>play(true)} onPause={()=>play(false)} onTimeUpdate={e=>seek(e.currentTarget.currentTime)} onEnded={()=>play(false)}/>
+  <button type="button" disabled={busy} className="ss-secondary" onClick={toggle} data-playing={playing}>{label}</button>
+  <div className="timeline"><div style={{width:`${take.seconds/longest*100}%`}}>
+    <svg viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true">{take.peaks.map((peak,i)=>{const step=600/take.peaks.length,h=Math.max(2,peak*54);return <rect key={i} x={step*i} y={28-h/2} width={step*.7} height={h} rx={1.5} fill={i/take.peaks.length<time/take.seconds?'var(--accent)':'var(--line)'}/>})}</svg>
+    <input type="range" aria-label={second?u.seekSecond:u.seekFirst} min={0} max={take.seconds} step={0.01} value={time} aria-valuetext={clock(time)} onChange={e=>{audio.current!.currentTime=Number(e.target.value);seek(Number(e.target.value))}}/>
+  </div></div><output>{clock(time)} / {clock(Math.round(take.seconds))}</output>
+ </div>
+}
+
+type Stage='idle'|'permission'|'recording'|'processing'|'success'|'error';
+export default function Recorder({u}:{u:UiStrings}){
+ const sets={places:[u.p1,u.p2,u.p3,u.p4,u.p5],skills:[u.s1,u.s2,u.s3,u.s4,u.s5]};
+ const [set,choose]=useState<keyof typeof sets>('places');
+ const [index,move]=useState(0),[answers,save]=useState<Record<string,Take[]>>({});
+ const [selected,pick]=useState<File>();
+ const [stage,step]=useState<Stage>('idle'),[error,warn]=useState('');
+ const [elapsed,tick]=useState(0),[prep,prepare]=useState<number|null>(null);
+ const key=set+index,takes=answers[key]||[],part=index<2?1:index===2?2:3;
+ const recording=stage==='recording',pending=stage==='permission',busy=recording||pending||stage==='processing';
+ const recorder=useRef<MediaRecorder|null>(null),generation=useRef(0),urls=useRef(new Set<string>());
+ const positions=useRef({places:0,skills:0});
+ useEffect(()=>()=>{generation.current++;recorder.current?.stream.getTracks().forEach(t=>t.stop());urls.current.forEach(url=>URL.revokeObjectURL(url))},[]);
+ useEffect(()=>{if(!recording&&prep===null)return;const start=Date.now();const interval=setInterval(()=>{const s=Math.floor((Date.now()-start)/1000);if(recording)tick(s);else {prepare(Math.max(0,60-s));if(s>=60)clearInterval(interval)}},200);return ()=>clearInterval(interval)},[recording,prep===null]);
+ function go(i:number,name=set){if(busy)return;halt();positions.current[name]=i;move(i);pick(undefined);choose(name);warn('');prepare(null);step('idle')}
+ function fail(message:string){step('error');warn(message)}
+ async function process(blob:Blob){halt();prepare(null);warn('');step('processing');const id=++generation.current;
+  try{const result=await decodeTake(blob);if(generation.current!==id){URL.revokeObjectURL(result.url);return}
+   urls.current.add(result.url);if(takes.length===2){URL.revokeObjectURL(takes[1].url);urls.current.delete(takes[1].url)}
+   save(prev=>({...prev,[key]:[...takes.slice(0,1),result]}));pick(undefined);step('success');
+  }catch{fail(u.badAudio)}
+ }
+ async function record(){
+  if(recording){step('processing');recorder.current?.stop();return}
+  if(pending){generation.current++;step('idle');return}
+  if(busy)return;
+  if(selected){await process(selected);return}
+  halt();prepare(null);warn('');step('permission');const id=++generation.current;
+  let stream:MediaStream|undefined;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true});
+   const close=()=>stream?.getTracks().forEach(t=>t.stop());if(generation.current!==id){close();return}
+   const r=new MediaRecorder(stream);recorder.current=r;const chunks:Blob[]=[];
+   r.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+   r.onerror=()=>{close();if(generation.current===id){generation.current++;fail(u.badAudio)}};
+   r.onstop=()=>{close();if(generation.current===id)void process(new Blob(chunks,{type:r.mimeType}))};
+   r.start();tick(0);step('recording');
+  }catch{stream?.getTracks().forEach(t=>t.stop());if(generation.current===id)fail(u.noMic)}
+ }
+ const state=busy?'working':stage==='error'?'error':stage==='success'?'success':'idle';
+ const label=pending?u.cancelMic:recording?u.stop:busy?u.processing:selected?(takes.length===2?u.replaceFile:u.addFile):takes.length===0?u.first:takes.length===1?u.second:u.replace;
+ return <div data-capability="speak" data-operation="tool-spec" data-state={state} data-error={error?"audio_error":undefined}><ToolFrame label={u.questions} state={state} error="audio_error" className="practice">
+  <div className="setup"><label>{u.setLabel} <span className="select-wrap"><select data-tool-input="set" disabled={busy} value={set} onChange={e=>{const v=e.target.value as keyof typeof sets;go(positions.current[v],v)}}><option value="places">{u.places}</option><option value="skills">{u.skills}</option></select></span></label>
+   <div className="parts" aria-label={u.progress} role="group">{[1,2,3].map(i=><span key={i} aria-current={part===i?'step':undefined}>{u.part} {i}</span>)}</div>
+  </div>
+  <div className="question" key={key}><div className="prompt-meta">{[u.intro,u.longTurn,u.discussion][part-1]} · {index+1} / 5</div>
+   <h2 className={index===2?'cue':''}>{sets[set][index]}</h2>
+   {part===2&&<p>{u.prepGuide} {!busy&&<button className="quiet" onClick={()=>prepare(prep===null?60:null)}>{prep===null?u.startPrep:`${clock(prep)} ${u.stopPrep}`}</button>}</p>}
+  </div>
+  {selected&&<div className="picked-file">{selected.name} <button className="quiet" disabled={busy} onClick={()=>{pick(undefined);warn('');step('idle')}}>{u.removeFile}</button></div>}
+  <PrimaryAction data-jtbd-action data-tool-primary onClick={record} disabled={stage==='processing'} aria-busy={stage==='processing'}>{!busy&&<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg>}{label}</PrimaryAction>
+  {busy&&<div className="in-progress">{pending?u.permission:recording?<>{u.live} {clock(elapsed)}{part===2&&elapsed>=120?u.timeUp:''}</>:u.processing}<progress aria-label={u.progress} {...(recording?{max:[30,120,60][part-1],value:elapsed}:{})}/></div>}
+  {error&&<p role="alert" className="failure">{error}</p>}
+  <div className="takes" data-tool-output="answer" aria-live="polite">{takes.map((take,i)=><Player key={take.url} busy={busy} take={take} second={i===1} u={u} longest={Math.max(...takes.map(t=>t.seconds))} fail={()=>fail(u.cantPlay)}/>)}</div>
+  <div className="prompt-controls">
+   {index>0&&<button type="button" className="quiet" disabled={busy} onClick={()=>go(index-1)}>{u.previous}</button>}
+   <label className="quiet choose-audio">{u.file}<input type="file" accept="audio/*" data-tool-input="audio" disabled={busy} onChange={e=>{const file=e.target.files?.[0];if(file){halt();pick(file);prepare(null);warn('');step('idle')};e.target.value=''}}/></label>
+   <button type="button" className="quiet" disabled={busy} onClick={()=>go((index+1)%5)}>{index===4?u.restart:u.next}</button>
+  </div>
+  {!busy&&!takes.length&&<p className="privacy-hint">{u.local}</p>}
+ </ToolFrame></div>
+}
+
+export function Sample({u}:{u:UiStrings}){
+ const [take,set]=useState<Take>(),[waiting,wait]=useState(false),[error,warn]=useState(false);
+ useEffect(()=>()=>{if(take)URL.revokeObjectURL(take.url)},[take]);
+ async function toggle(){
+  warn(false);
+  if(take){set(undefined);return}
+  wait(true);
+  try{const res=await fetch('/reader.wav');if(!res.ok)throw Error();set(await decodeTake(await res.blob()))}
+  catch{warn(true)}finally{wait(false)}
+ }
+ return <figure className="example" data-shipsite-sample="speech">
+  <figcaption><strong>{u.sampleTitle}</strong><br/><a href="https://librosa.org/data/audio/5703-47212-0000.ogg">{u.sampleSource}</a> ({u.sampleCredit}, <a href="https://creativecommons.org/licenses/by/4.0/">{u.sampleLicense}</a>)</figcaption>
+  <button type="button" className="quiet" disabled={waiting} onClick={toggle}>{waiting?u.loadSample:take?u.removeSample:u.trySample}</button>
+  {take&&<Player take={take} second={false} longest={take.seconds} u={u} fail={()=>warn(true)} busy={false}/>}
+  {error&&<p role="alert">{u.sampleFailure}</p>}
+ </figure>
+}

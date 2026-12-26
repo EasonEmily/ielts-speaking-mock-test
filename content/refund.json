@@ -1,40 +1,25 @@
 {
-  "title": "Ielts Speaking Mock Test | Refund Policy",
-  "description": "Find out how to request a refund for Review Plus and what details to include about the charge.",
+  "title": "Refund Policy — Ielts Speaking Mock Test",
+  "description": "Refund Policy for Ielts Speaking Mock Test: data practices, commitments, and how to reach the operator.",
   "h1": "Refund Policy",
-  "heroText": "If you were charged for Review Plus and want a refund, you can ask us to review the charge. This policy does not limit any refund rights you have under applicable law.",
+  "heroText": "This page states the refund policy for Ielts Speaking Mock Test. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "request-a-refund",
-      "title": "Request a refund",
-      "body": "Use the [contact form](/contact/) and include the purchase email, charge date and reason for the request. Do not send your full card number or password."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "paid-access",
-      "title": "Check a paid charge",
-      "body": "Compare the charge with your receipt and the [Review Plus billing options](/pricing/). If we cannot deliver what you paid for, we will refund that payment."
-    },
-    {
-      "id": "site-operator",
-      "title": "Who handles requests",
-      "body": "Ielts Speaking Mock Test is an independent site run by its owner and is not affiliated with IELTS or its test providers."
-    },
-    {
-      "id": "free-practice",
-      "title": "Practice without a subscription",
-      "body": "You can still use the [free speaking practice](/) to work through original practice questions and retry an answer."
-    },
-    {
-      "id": "renewals",
-      "title": "Prevent another charge",
-      "body": "A refund request does not cancel your subscription. If you also want to stop future charges, say so when you write to us."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "url": "https://site.example/refund/",
-    "name": "Refund Policy"
+    "name": "Refund Policy",
+    "dateModified": "2026-12-26"
   }
 }
