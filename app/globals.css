@@ -83,7 +83,7 @@ button:disabled,select:disabled{cursor:not-allowed;opacity:.55}
 .prompt-controls{flex-wrap:wrap;gap:4px 32px}.quiet,.reading a{text-decoration:underline;text-underline-offset:4px;color:var(--line);font-weight:650}.quiet{display:inline-flex;align-items:center;font-size:16px;min-height:44px}.quiet:hover,.reading a:hover{color:var(--accent)}.choose-audio{position:relative;cursor:pointer}.choose-audio input{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}.choose-audio:focus-within{outline:3px solid currentColor}
 .takes:empty{display:none}.failure,.in-progress{color:#940f3b}.in-progress progress{display:block;accent-color:var(--accent);margin:6px auto;width:min(100%,460px)}
 .reading{font-size:18px;line-height:1.65;max-width:80ch;margin:48px auto;padding-inline:20px;text-wrap:pretty}
-@media(max-width:780px){.setup{flex-direction:column;gap:20px}.setup label{flex-wrap:wrap;gap:8px}.parts{width:100%}.parts span{flex:1;padding:7px 4px}.wordmark{font-size:16px;max-width:195px}.wordmark img{width:34px}.practice{gap:12px}.question{padding-block:34px}.practice .ss-primary{min-height:64px}.quiet,.privacy-hint,.prompt-meta{font-size:15px}.prompt-controls{column-gap:16px}.setup,.parts{font-size:15px}.ss-header a{gap:6px}.practice:has(.take) .setup{gap:10px}}
+@media(max-width:780px){.setup{flex-direction:column;gap:20px}.setup label{flex-wrap:wrap;gap:8px}.parts{width:100%}.parts span{flex:1;padding:7px 4px}.wordmark{font-size:16px;max-width:195px;text-wrap:balance}.wordmark img{width:34px}.practice{gap:12px}.question{padding-block:34px}.practice .ss-primary{min-height:64px}.quiet,.privacy-hint,.prompt-meta{font-size:15px}.prompt-controls{column-gap:16px}.setup,.parts{font-size:15px}.ss-header a{gap:6px}.practice:has(.take) .setup{gap:10px}}
 
 .paper{max-width:1160px;margin:auto;padding:clamp(24px,5vw,72px) 20px;font-size:18px;line-height:1.6;text-wrap:pretty}
 .paper-title{max-width:76ch;margin:0 auto clamp(32px,5vw,64px);text-align:center}.paper-title h1{font-size:clamp(40px,5vw,72px);line-height:1.04;margin-bottom:20px;letter-spacing:-.025em}.paper h2{font-size:clamp(28px,3vw,38px);line-height:1.12;margin-bottom:14px}.paper p a,.policy nav a{font-weight:650;text-decoration:underline;text-underline-offset:4px}.paper a:hover:not(.practice-action){color:#600526}
@@ -104,3 +104,12 @@ button:disabled,select:disabled{cursor:not-allowed;opacity:.55}
 .example{font-size:16px;line-height:1.6;text-align:left}.example a,.example button{text-decoration:underline;text-underline-offset:3px}.example strong{font-size:20px}.example button.quiet{min-height:44px;cursor:pointer}
 
 .picked-file{overflow-wrap:anywhere;margin-bottom:12px;text-align:center}.picked-file button{min-height:44px}
+.skip{position:absolute;inset-inline-start:max(var(--ss-gutter,16px),calc((100% - 1200px)/2));top:12px;transform:translateY(-160%);padding:12px 18px;background:white;border-radius:12px;z-index:20}
+.skip:focus{transform:none}
+.reading,.lesson{width:100%;max-width:80ch;padding-inline:0}
+.paper.pricing{max-width:none;margin:0;padding-inline:0}
+.pricing .ss-section{grid-column:feature;display:block;min-width:0}
+.pricing .ss-section>.ss-container,.lesson .ss-section>.ss-container{width:100%;max-width:none;margin-inline:0}
+.lesson .ss-section{display:block}
+.paper .rate h3{margin:0}
+.rate p strong{display:block;font-size:32px;line-height:1.3;margin-bottom:12px}

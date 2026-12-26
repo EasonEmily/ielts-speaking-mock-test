@@ -7,18 +7,18 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How recordings are made",
-      "body": "Your browser takes audio from your microphone and pairs each clip with the prompt you answered. [Practise with a prompt set](/) in a browser that can record microphone audio, or read [what stays on your device](/privacy/)."
+      "title": "Hear what changed",
+      "body": "Try [the speaking mock test](/#tool) with a question about where you live. Your browser pairs your first recording with that prompt. Record again with one specific detail about your neighbourhood, then play both takes to hear the difference. Read [how recordings stay local](/privacy/)."
     },
     {
       "id": "scope",
       "title": "Practice, not assessment",
-      "body": "The questions are written for rehearsal, not taken from live exams. The tool leaves feedback to your own listening rather than assigning a band score."
+      "body": "The prompts are original rehearsal questions, not material from live exams. You decide which answer sounds clearer. The recorder doesn’t assign a band score."
     },
     {
       "id": "ownership",
       "title": "Who runs the site",
-      "body": "Ielts Speaking Mock Test is an independent site run by its owner and is not affiliated with IELTS or its test providers. [Contact the site](/contact/) with questions about the prompts or recordings."
+      "body": "Ielts Speaking Mock Test is run independently by its owner. It has no affiliation with IELTS or its test providers. [Contact the owner](/contact/) about the questions or the recorder."
     }
   ],
   "schema": {

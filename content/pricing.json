@@ -1,52 +1,38 @@
 {
   "title": "Ielts Speaking Mock Test | Practice Pricing",
-  "description": "Compare pricing for free speaking practice and Review Plus, with monthly or yearly billing for organising and exporting completed mock tests.",
+  "description": "Practise all three parts for free and compare two takes per prompt. See how the planned Review Plus features would extend session review.",
   "h1": "Speaking practice pricing",
-  "heroText": "Practising for one sitting or reviewing your answers across several sessions? Choose a plan based on what you want to do after you speak.",
+  "heroText": "Record and compare answers for free. Review Plus is coming soon and isn’t available to buy yet.",
   "ctas": [
     {
       "label": "Start free practice",
       "href": "/",
-      "primary": false
-    },
-    {
-      "label": "Choose monthly Review Plus",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "review"
-    },
-    {
-      "label": "Choose yearly Review Plus",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "review-year"
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Choose your plan",
-      "body": "Pay by card at hosted checkout.",
+      "title": "Practice and review",
+      "body": "Both plans allow two takes per prompt. The difference is how long you can keep them.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. Record a complete three-part mock test without signing in. Compare up to 2 takes per prompt."
+          "body": "**$0** Record all three parts and listen back in this tab. No account or card needed."
         },
         {
           "title": "Review Plus",
-          "body": "Recommended. $7 a month. For candidates reviewing several practice rounds before an upcoming test. 2 takes per prompt."
+          "body": "**$7 a month** Recommended for a short stretch of practice. Find a past answer and compare it with this week’s attempt."
         },
         {
           "title": "Review Plus",
-          "body": "$5.83 a month equivalent, billed $70 yearly. Save 16.7%. The same review features as monthly billing, for candidates who plan to practise throughout the year."
+          "body": "**$5.83 a month** Billed $70 yearly. Save 16.7% with the same history and export limits as monthly billing."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "Compare what you keep",
+      "title": "What you can keep",
       "body": "",
       "table": {
         "caption": "Review options by plan",
@@ -90,25 +76,25 @@
     {
       "id": "faq",
       "title": "Billing and delivery",
-      "body": "For a charge you don’t recognise, [contact the site](/contact/) with your receipt reference."
+      "body": "If you see a charge you don’t recognise, [contact the site](/contact/) with the date and receipt reference. Leave out your card details."
     }
   ],
   "faq": [
     {
-      "question": "When will I get the paid features?",
-      "answer": "You’ll see the delivery date before you pay. If we miss it, you’ll receive a refund under the [refund policy](/refund/)."
+      "question": "Can I reserve Review Plus?",
+      "answer": "No. There’s no deposit, paid trial or subscription to start today. When sales open, check the delivery date before paying. The refund policy covers missed delivery."
     },
     {
-      "question": "How does renewal work?",
-      "answer": "Your subscription renews at the rate and interval shown for your plan until you cancel. Hosted checkout shows the amount due today and any tax. See the [terms of use](/terms/)."
+      "question": "Will my free practice start a subscription?",
+      "answer": "No. You can record and replay answers without entering payment details. A paid plan would require a separate purchase at hosted checkout."
     },
     {
-      "question": "How do I stop renewal?",
-      "answer": "Cancel from your account before the next charge. Your paid access continues until the end of the period you’ve paid for."
+      "question": "How will renewal work?",
+      "answer": "Monthly or yearly payments will renew until cancelled. Cancel before the next billing date to stop renewal and keep access for the rest of the paid period."
     },
     {
-      "question": "Will signing in move my recordings to another device?",
-      "answer": "No. For details on what your account stores, read the [privacy policy](/privacy/)."
+      "question": "Will the history follow me to a new phone?",
+      "answer": "No. Review Plus is designed to keep recordings on the device where you made them. It won’t move your audio between browsers or devices."
     }
   ],
   "schema": {

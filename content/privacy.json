@@ -8,32 +8,32 @@
     {
       "id": "practice-data",
       "title": "Recordings and settings",
-      "body": "Your browser processes your microphone recordings and practice settings on your device. The site does not receive your audio; any practice material you save stays on your device."
+      "body": "Your browser keeps both takes with their prompt while you practise. You can move between questions without losing either answer. Reloading or closing the page clears this practice session."
     },
     {
       "id": "account-data",
       "title": "Sign-in and payments",
-      "body": "Our sign-in provider processes your account email for access, purchases, receipts and account notices. We keep account information while your account is open and delete it on request, subject to applicable law.",
+      "body": "Free practice needs no account. Review Plus isn’t for sale. If accounts open, the sign-in provider will process your email for access, receipts and notices. We’ll keep account information while the account is open and delete it on request, subject to applicable law.",
       "items": [
         {
           "title": "Card details",
-          "body": "The hosted payment provider holds your payment details; this site does not collect or store card numbers. See [pricing and billing](/pricing/) and the [terms of use](/terms/)."
+          "body": "A hosted payment provider would handle payment details. We don’t collect or store card numbers. See [pricing](/pricing/) and the [terms of use](/terms/)."
         },
         {
-          "title": "Contact messages",
-          "body": "If you write to the site, it keeps the details you send so the owner can respond and handle your request."
+          "title": "Support requests",
+          "body": "We store the email address and message you send so the site owner can investigate and reply."
         }
       ]
     },
     {
       "id": "your-choices",
       "title": "Your privacy choices",
-      "body": "Use the [contact form](/contact/) to request access to, correction of, or deletion of personal information. For browser storage and how to clear it, see the [cookie policy](/cookies/)."
+      "body": "[Contact the owner](/contact/) to access, correct or delete personal information. The [cookie policy](/cookies/) explains how to manage browser data."
     },
     {
       "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "title": "Your files",
+      "body": "The recorder processes files on your device without uploading them. We count anonymous activity such as whether processing succeeded, never the file name or its contents."
     }
   ],
   "schema": {

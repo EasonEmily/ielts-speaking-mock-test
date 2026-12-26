@@ -8,30 +8,30 @@
     {
       "id": "what-to-include",
       "title": "What to include",
-      "body": "A few details help the owner understand your request.",
+      "body": "Choose the details that fit your question. You don’t need to send a recording.",
       "items": [
         {
-          "title": "Recording or playback problem",
-          "body": "Include your browser, device, prompt set and question, and what happened instead of what you expected."
+          "title": "Recording or playback",
+          "body": "Name your device, browser and prompt. Say which button you pressed and what you saw or heard next."
         },
         {
           "title": "Practice suggestion",
-          "body": "Say what you were trying to practise and where you got stuck."
+          "body": "Tell us which part you’re practising and where you got stuck."
         },
         {
-          "title": "Subscription question",
-          "body": "Include the account email and receipt reference. Do not send card details."
+          "title": "Unexpected charge",
+          "body": "Include the purchase email and receipt reference, but never your card details."
         },
         {
-          "title": "Privacy or deletion request",
-          "body": "Say what information your request concerns and what you want done. See the [privacy policy](/privacy/) for details."
+          "title": "Privacy or deletion",
+          "body": "Identify the information involved and what you want us to do with it. See our [privacy policy](/privacy/)."
         }
       ]
     },
     {
       "id": "support-scope",
-      "title": "What we can’t handle",
-      "body": "For exam bookings, official scores or test-day arrangements, contact your test provider."
+      "title": "Official exam questions",
+      "body": "For bookings, scores or test-day arrangements, contact your exam provider directly."
     }
   ],
   "schema": {

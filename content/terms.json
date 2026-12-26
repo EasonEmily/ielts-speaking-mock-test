@@ -7,26 +7,26 @@
   "sections": [
     {
       "id": "acceptable-use",
-      "title": "Use the tool lawfully",
-      "body": "Record only audio you have permission to record. Do not interfere with the service or try to access another person’s account; access may be suspended or ended for misuse."
+      "title": "Permission to record",
+      "body": "Only record or choose audio you have permission to use. Don’t interfere with the service or try to access someone else’s account. Misuse may result in suspension or loss of access."
     },
     {
       "id": "payments",
       "title": "Subscriptions and refunds",
-      "body": "The [pricing page](/pricing/) sets out the plan terms. See the [refund policy](/refund/) for eligibility and how to request a refund."
+      "body": "The recorder is free. Review Plus isn’t available to buy. See [pricing](/pricing/) for plan details and the [refund policy](/refund/) for eligibility and how to report a charge."
     },
     {
       "id": "boundaries",
       "title": "Practice and liability",
-      "body": "This independent site is not affiliated with IELTS or its test providers. The tool is provided as available for practice; it does not guarantee exam results or uninterrupted access.",
+      "body": "This independent site has no affiliation with IELTS or its test providers. We provide the recorder as available for rehearsal. We can’t guarantee uninterrupted access or any particular exam result.",
       "items": [
         {
-          "title": "Your legal rights",
-          "body": "To the extent permitted by law, the site is not liable for indirect losses from its use. Nothing in these terms limits consumer rights that cannot legally be waived."
+          "title": "Your rights",
+          "body": "To the extent permitted by law, the site isn’t liable for indirect losses from use. These terms don’t limit consumer rights that can’t legally be waived."
         },
         {
-          "title": "Questions about these terms",
-          "body": "Read the [privacy policy](/privacy/) for data handling or [write to the site](/contact/) with questions about use or billing."
+          "title": "Questions about use",
+          "body": "See the [privacy policy](/privacy/) for data handling or [contact the owner](/contact/) about these terms or billing."
         }
       ]
     }

@@ -1,10 +1,13 @@
-import { Header, Footer } from '@/components/Layout';
+'use client';
 import { AccountArea } from '@/components/AccountArea';
+import { Header, Footer } from '@/components/Layout';
+import { usePathname } from 'next/navigation';
 import { uiStringsFor } from '@/lib/ui-strings';
 import type { SiteConfig } from '@/lib/site-config';
 
 type Props={config:SiteConfig;currentPath?:string};
-export function SiteHeader({config,currentPath}:Props){
+export function SiteHeader({config}:Props){
+ const currentPath=usePathname();
  const t=uiStringsFor(config.language);
  return <><a className="skip" href="#main">{t.skip}</a>
  <Header menuLabel={t.menu} brand={<a href="/" className="wordmark">{config.brandLogo&&<img alt="" width={42} height={42} src={config.brandLogo}/>}{config.brandName}</a>}

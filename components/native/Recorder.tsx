@@ -10,9 +10,9 @@ function Player({take,second,longest,u,fail,busy}:{take:Take;second:boolean;long
  const audio=useRef<HTMLAudioElement>(null);
  const [playing,play]=useState(false),[time,seek]=useState(0);
  const label=second?(playing?u.pauseSecond:u.playSecond):(playing?u.pauseFirst:u.playFirst);
- async function toggle(){const a=audio.current!;if(a.paused){halt();try{await a.play()}catch{fail()}}else a.pause()}
+ async function toggle(){const a=audio.current!;if(a.paused){halt();try{await a.play()}catch{fail()}}else {a.pause();play(false)}}
  return <div className="take" data-take={second?'second':'first'}>
-  <audio ref={audio} src={take.url} preload="auto" onPlaying={()=>play(true)} onPause={()=>play(false)} onTimeUpdate={e=>seek(e.currentTarget.currentTime)} onEnded={()=>play(false)}/>
+  <audio ref={audio} src={take.url} preload="auto" onPlaying={e=>play(!e.currentTarget.paused)} onPause={()=>play(false)} onTimeUpdate={e=>seek(e.currentTarget.currentTime)} onEnded={()=>play(false)}/>
   <button type="button" disabled={busy} className="ss-secondary" onClick={toggle} data-playing={playing}>{label}</button>
   <div className="timeline"><div style={{width:`${take.seconds/longest*100}%`}}>
     <svg viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true">{take.peaks.map((peak,i)=>{const step=600/take.peaks.length,h=Math.max(2,peak*54);return <rect key={i} x={step*i} y={28-h/2} width={step*.7} height={h} rx={1.5} fill={i/take.peaks.length<time/take.seconds?'var(--accent)':'var(--line)'}/>})}</svg>
@@ -35,12 +35,12 @@ export default function Recorder({u}:{u:UiStrings}){
  const positions=useRef({places:0,skills:0});
  useEffect(()=>()=>{generation.current++;recorder.current?.stream.getTracks().forEach(t=>t.stop());urls.current.forEach(url=>URL.revokeObjectURL(url))},[]);
  useEffect(()=>{if(!recording&&prep===null)return;const start=Date.now();const interval=setInterval(()=>{const s=Math.floor((Date.now()-start)/1000);if(recording)tick(s);else {prepare(Math.max(0,60-s));if(s>=60)clearInterval(interval)}},200);return ()=>clearInterval(interval)},[recording,prep===null]);
- function go(i:number,name=set){if(busy)return;halt();positions.current[name]=i;move(i);pick(undefined);choose(name);warn('');prepare(null);step('idle')}
+ function go(i:number,name=set){if(busy)return;halt();positions.current[name]=i;move(i);choose(name);warn('');prepare(null);step('idle')}
  function fail(message:string){step('error');warn(message)}
  async function process(blob:Blob){halt();prepare(null);warn('');step('processing');const id=++generation.current;
   try{const result=await decodeTake(blob);if(generation.current!==id){URL.revokeObjectURL(result.url);return}
    urls.current.add(result.url);if(takes.length===2){URL.revokeObjectURL(takes[1].url);urls.current.delete(takes[1].url)}
-   save(prev=>({...prev,[key]:[...takes.slice(0,1),result]}));pick(undefined);step('success');
+   save(prev=>({...prev,[key]:[...takes.slice(0,1),result]}));step('success');
   }catch{fail(u.badAudio)}
  }
  async function record(){

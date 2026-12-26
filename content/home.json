@@ -8,69 +8,65 @@
     {
       "id": "mock-test",
       "title": "Practise all three parts",
-      "body": "Choose a set of original practice questions and grant microphone permission in your browser to record your answers. Find out [how audio is handled](/privacy/) before you start.",
+      "body": "Choose Places and travel or Skills and learning. Press Record first answer, allow microphone access, then stop when you finish speaking. Use Next prompt to move through five questions in the set. Here’s how to approach each part.",
       "items": [
         {
           "title": "Part 1: Familiar topics",
-          "body": "Give a direct answer about an everyday subject, then add a detail from your own life. For a question about mornings, mention one thing you do and why you do it."
+          "body": "Start with a direct answer. For ‘Where do you live?’, name your town or neighbourhood, then describe something a visitor would notice on your street. Leave out your exact address."
         },
         {
           "title": "Part 2: A longer answer",
-          "body": "Read the cue card and use the preparation time to jot down a few ideas. Plan a sequence rather than scripting full sentences: what happened first, what changed, and why you remember it."
+          "body": "Start the one-minute preparation timer. For the place you enjoyed visiting, note a location, a moment and a feeling. Use those notes to speak for one to two minutes without reading a script."
         },
         {
           "title": "Part 3: Broader discussion",
-          "body": "Build on the topic from Part 2. If the card was about a useful skill, a discussion question might ask whether schools or employers should teach it. Give a reason for your view."
+          "body": "Move from your visit to the people who live there. How do crowds affect the local shops? Would residents who work outside tourism see things differently? Give a reason for your view."
         }
       ]
     },
     {
       "id": "practice-and-review",
       "title": "Improve one answer",
-      "body": "Replay the answer you want to work on: each recording belongs to its prompt, so there’s no long audio file to scrub through. This is speaking practice by ear, not a transcript or a band score.",
+      "body": "Play your answer while the question is still in front of you. Drag along the waveform to hear a difficult passage again. You’re listening for a specific change, not a transcript or a band score.",
+      "steps": [
+        {
+          "title": "Pick a detail to add",
+          "body": "Suppose you said ‘I liked the market’ and moved on. What made it memorable? Try describing how a stallholder showed you how to choose a ripe mango."
+        },
+        {
+          "title": "Record a second take",
+          "body": "Answer the same question again. Play each take separately and listen for the difference. For another try, replace the second take. Your first stays available as a reference."
+        }
+      ],
       "items": [
         {
           "title": "Check the exam format",
-          "body": "Compare the three tasks with the [IELTS Speaking format](https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-speaking). The [IELTS Academic samples](https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test) also explain which test sections Academic and General Training share."
-        },
-        {
-          "title": "Before you practise",
-          "body": "Read [about the practice tool](/about/), see [plans for reviewing past sessions](/pricing/), or check the [terms of use](/terms/)."
-        }
-      ],
-      "steps": [
-        {
-          "title": "Pick one change",
-          "body": "Listen for the moment you stop making your point. If your answer about learning to cook ends at ‘it was useful,’ add one example of a meal you learned to make."
-        },
-        {
-          "title": "Compare the two takes",
-          "body": "Retry an answer on the same prompt without replacing the first recording. Play each take separately and check whether your example makes the reason easier to follow."
+          "body": "Compare this short rehearsal with the [IELTS Speaking format](https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-speaking). The [IELTS Academic samples](https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test) also explain what Academic and General Training share."
         }
       ]
     },
     {
       "id": "start-practice",
       "title": "Try a prompt set",
-      "body": "[Start a mock test](/)."
+      "body": "[Record an answer](#tool)"
     }
   ],
   "faq": [
     {
       "question": "What if the browser can’t hear me?",
-      "answer": "Check that the microphone is connected and not muted. If you previously blocked access, check this site’s permissions in your browser before trying again."
+      "answer": "Check that your microphone is connected and not muted. If you blocked access earlier, open the site permissions in your browser, allow the microphone and try again."
     },
     {
-      "question": "Can I practise without headphones?",
-      "answer": "Yes. Headphones are optional for listening back. If you can’t hear playback, check that the browser tab isn’t muted and that sound is going to the expected speakers or headphones."
+      "question": "Can I use a recording I already have?",
+      "answer": "Yes. Choose audio file, select a recording such as a WAV or MP3, then add it to the current prompt. Remove file lets you change your mind before adding it."
     },
     {
-      "question": "Can I use this with a practice partner?",
-      "answer": "Yes. Ask your partner to listen without interrupting, then have them tell you the main point they heard. If they heard a different point from the one you meant to make, revise how you open the answer."
+      "question": "Can I practise with a partner?",
+      "answer": "Ask them to listen without interrupting and tell you the main point they heard. If it’s different from what you intended, change your opening sentence on the second take."
     },
     {
-      "question": "What should I do if I lose my place while speaking?",
-      "answer": "Pause briefly and pick up with your next point. In a long answer about a trip, for instance, move from what you did to what surprised you instead of restarting the whole story."
+      "question": "How do I get back to an earlier answer?",
+      "answer": "Use Previous prompt. After the last question, First prompt takes you back to the start. Listen before reloading or leaving the page because the recordings only last for this session."
     }
   ],
   "schema": {

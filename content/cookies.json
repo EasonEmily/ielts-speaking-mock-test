@@ -7,13 +7,23 @@
   "sections": [
     {
       "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "title": "What your browser stores",
+      "body": "We don’t use non-essential cookies. If we introduce analytics or advertising cookies, we’ll update this policy and ask for consent first.",
+      "items": [
+        {
+          "title": "Anonymous counts",
+          "body": "The live site counts page views and clicks without cookies, device storage or visitor and session IDs. We don’t link these counts together or to you. Browsers that send Do Not Track or Global Privacy Control are excluded."
+        },
+        {
+          "title": "Microphone permission",
+          "body": "Clearing cookies doesn’t necessarily revoke microphone access. Open your browser’s site settings to change that permission or remove site data."
+        }
+      ]
     },
     {
       "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "title": "Independent practice",
+      "body": "This unofficial site has no affiliation with or endorsement from IELTS or its test providers. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
