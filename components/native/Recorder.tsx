@@ -23,6 +23,8 @@ function Player({take,second,longest,u,fail,busy}:{take:Take;second:boolean;long
 
 type Stage='idle'|'permission'|'recording'|'processing'|'success'|'error';
 export default function Recorder({u}:{u:UiStrings}){
+ const [ready,setReady]=useState(false);
+ useEffect(()=>setReady(true),[]);
  const sets={places:[u.p1,u.p2,u.p3,u.p4,u.p5],skills:[u.s1,u.s2,u.s3,u.s4,u.s5]};
  const [set,choose]=useState<keyof typeof sets>('places');
  const [index,move]=useState(0),[answers,save]=useState<Record<string,Take[]>>({});
@@ -44,11 +46,10 @@ export default function Recorder({u}:{u:UiStrings}){
   }catch{fail(u.badAudio)}
  }
  async function record(){
-  if(recording){step('processing');recorder.current?.stop();return}
-  if(pending){generation.current++;step('idle');return}
-  if(busy)return;
+  if(recording||pending){if(recorder.current){step('processing');recorder.current.stop()}else{generation.current++;step('idle')}return}
+  if(stage==='processing')return;
   if(selected){await process(selected);return}
-  halt();prepare(null);warn('');step('permission');const id=++generation.current;
+  halt();prepare(null);warn('');tick(0);step('recording');const id=++generation.current;
   let stream:MediaStream|undefined;
   try{stream=await navigator.mediaDevices.getUserMedia({audio:true});
    const close=()=>stream?.getTracks().forEach(t=>t.stop());if(generation.current!==id){close();return}
@@ -56,11 +57,11 @@ export default function Recorder({u}:{u:UiStrings}){
    r.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
    r.onerror=()=>{close();if(generation.current===id){generation.current++;fail(u.badAudio)}};
    r.onstop=()=>{close();if(generation.current===id)void process(new Blob(chunks,{type:r.mimeType}))};
-   r.start();tick(0);step('recording');
+   r.start();tick(0);
   }catch{stream?.getTracks().forEach(t=>t.stop());if(generation.current===id)fail(u.noMic)}
  }
  const state=busy?'working':stage==='error'?'error':stage==='success'?'success':'idle';
- const label=pending?u.cancelMic:recording?u.stop:busy?u.processing:selected?(takes.length===2?u.replaceFile:u.addFile):takes.length===0?u.first:takes.length===1?u.second:u.replace;
+ const label=recording?u.stop:pending?u.permission:busy?u.processing:selected?(takes.length===2?u.replaceFile:u.addFile):takes.length===0?u.first:takes.length===1?u.second:u.replace;
  return <div data-capability="speak" data-operation="tool-spec" data-state={state} data-error={error?"audio_error":undefined}><ToolFrame label={u.questions} state={state} error="audio_error" className="practice">
   <div className="setup"><label>{u.setLabel} <span className="select-wrap"><select data-tool-input="set" disabled={busy} value={set} onChange={e=>{const v=e.target.value as keyof typeof sets;go(positions.current[v],v)}}><option value="places">{u.places}</option><option value="skills">{u.skills}</option></select></span></label>
    <div className="parts" aria-label={u.progress} role="group">{[1,2,3].map(i=><span key={i} aria-current={part===i?'step':undefined}>{u.part} {i}</span>)}</div>
@@ -70,8 +71,8 @@ export default function Recorder({u}:{u:UiStrings}){
    {part===2&&<p>{u.prepGuide} {!busy&&<button className="quiet" onClick={()=>prepare(prep===null?60:null)}>{prep===null?u.startPrep:`${clock(prep)} ${u.stopPrep}`}</button>}</p>}
   </div>
   {selected&&<div className="picked-file">{selected.name} <button className="quiet" disabled={busy} onClick={()=>{pick(undefined);warn('');step('idle')}}>{u.removeFile}</button></div>}
-  <PrimaryAction data-jtbd-action data-tool-primary onClick={record} disabled={stage==='processing'} aria-busy={stage==='processing'}>{!busy&&<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg>}{label}</PrimaryAction>
-  {busy&&<div className="in-progress">{pending?u.permission:recording?<>{u.live} {clock(elapsed)}{part===2&&elapsed>=120?u.timeUp:''}</>:u.processing}<progress aria-label={u.progress} {...(recording?{max:[30,120,60][part-1],value:elapsed}:{})}/></div>}
+  <PrimaryAction data-jtbd-action data-tool-primary onClick={record} disabled={!ready||stage==='processing'} aria-busy={pending||stage==='processing'} aria-label={label}>{!busy&&<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg>}{label}</PrimaryAction>
+  {busy&&<div className="in-progress">{pending?<button type="button" className="quiet" onClick={()=>{generation.current++;step('idle')}}>{u.cancelMic}</button>:recording?<>{u.live} {clock(elapsed)}{part===2&&elapsed>=120?u.timeUp:''}</>:u.processing}<progress aria-label={u.progress} {...(recording?{max:[30,120,60][part-1],value:elapsed}:{})}/></div>}
   {error&&<p role="alert" className="failure">{error}</p>}
   <div className="takes" data-tool-output="answer" aria-live="polite">{takes.map((take,i)=><Player key={take.url} busy={busy} take={take} second={i===1} u={u} longest={Math.max(...takes.map(t=>t.seconds))} fail={()=>fail(u.cantPlay)}/>)}</div>
   <div className="prompt-controls">
