@@ -10,7 +10,7 @@ function Player({take,second,longest,u,fail,busy}:{take:Take;second:boolean;long
  const audio=useRef<HTMLAudioElement>(null);
  const [playing,play]=useState(false),[time,seek]=useState(0);
  const label=second?(playing?u.pauseSecond:u.playSecond):(playing?u.pauseFirst:u.playFirst);
- async function toggle(){const a=audio.current!;if(a.paused){halt();try{await a.play()}catch{fail()}}else {a.pause();play(false)}}
+ async function toggle(){const a=audio.current!;if(a.paused){halt();try{await a.play()}catch(err){if(!(err instanceof DOMException && err.name==='AbortError'))fail()}}else {a.pause();play(false)}}
  return <div className="take" data-take={second?'second':'first'}>
   <audio ref={audio} src={take.url} preload="auto" onPlaying={e=>play(!e.currentTarget.paused)} onPause={()=>play(false)} onTimeUpdate={e=>seek(e.currentTarget.currentTime)} onEnded={()=>play(false)}/>
   <button type="button" disabled={busy} className="ss-secondary" onClick={toggle} data-playing={playing}>{label}</button>
@@ -35,7 +35,7 @@ export default function Recorder({u}:{u:UiStrings}){
  const recording=stage==='recording',pending=stage==='permission',busy=recording||pending||stage==='processing';
  const recorder=useRef<MediaRecorder|null>(null),generation=useRef(0),urls=useRef(new Set<string>());
  const positions=useRef({places:0,skills:0});
- useEffect(()=>()=>{generation.current++;recorder.current?.stream.getTracks().forEach(t=>t.stop());urls.current.forEach(url=>URL.revokeObjectURL(url))},[]);
+ useEffect(()=>()=>{generation.current++;if(recorder.current)release(recorder.current);urls.current.forEach(url=>URL.revokeObjectURL(url))},[]);
  useEffect(()=>{if(!recording&&prep===null)return;const start=Date.now();const interval=setInterval(()=>{const s=Math.floor((Date.now()-start)/1000);if(recording)tick(s);else {prepare(Math.max(0,60-s));if(s>=60)clearInterval(interval)}},200);return ()=>clearInterval(interval)},[recording,prep===null]);
  function go(i:number,name=set){if(busy)return;halt();positions.current[name]=i;move(i);choose(name);warn('');prepare(null);step('idle')}
  function fail(message:string){step('error');warn(message)}
@@ -45,23 +45,56 @@ export default function Recorder({u}:{u:UiStrings}){
    save(prev=>({...prev,[key]:[...takes.slice(0,1),result]}));step('success');
   }catch{fail(u.badAudio)}
  }
+ function release(r:MediaRecorder){
+  if(recorder.current===r)recorder.current=null;
+  r.stream.getTracks().forEach(track=>track.stop());
+ }
  async function record(){
-  if(recording||pending){if(recorder.current){step('processing');recorder.current.stop()}else{generation.current++;step('idle')}return}
+  if(pending){
+   generation.current++;
+   if(recorder.current)release(recorder.current);
+   step('idle');return;
+  }
+  if(recording){
+   const active=recorder.current;
+   if(!active)return;
+   step('processing');
+   try{if(active.state!=='inactive')active.stop()}
+   catch{generation.current++;fail(u.badAudio)}
+   finally{release(active)}
+   return;
+  }
   if(stage==='processing')return;
   if(selected){await process(selected);return}
-  halt();prepare(null);warn('');tick(0);step('recording');const id=++generation.current;
+  halt();prepare(null);warn('');tick(0);step('permission');
+  const id=++generation.current;
   let stream:MediaStream|undefined;
-  try{stream=await navigator.mediaDevices.getUserMedia({audio:true});
-   const close=()=>stream?.getTracks().forEach(t=>t.stop());if(generation.current!==id){close();return}
-   const r=new MediaRecorder(stream);recorder.current=r;const chunks:Blob[]=[];
+  try{
+   stream=await navigator.mediaDevices.getUserMedia({audio:true});
+   if(generation.current!==id){stream.getTracks().forEach(t=>t.stop());return}
+   const r=new MediaRecorder(stream);
+   recorder.current=r;
+   const chunks:Blob[]=[];
+   r.onstart=()=>{
+    if(generation.current===id&&r.state==='recording')step('recording');
+   };
    r.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-   r.onerror=()=>{close();if(generation.current===id){generation.current++;fail(u.badAudio)}};
-   r.onstop=()=>{close();if(generation.current===id)void process(new Blob(chunks,{type:r.mimeType}))};
-   r.start();tick(0);
-  }catch{stream?.getTracks().forEach(t=>t.stop());if(generation.current===id)fail(u.noMic)}
+   r.onerror=()=>{
+    release(r);
+    if(generation.current===id){generation.current++;fail(u.badAudio)}
+   };
+   r.onstop=()=>{
+    release(r);
+    if(generation.current===id)void process(new Blob(chunks,{type:r.mimeType}));
+   };
+   r.start();
+  }catch{
+   stream?.getTracks().forEach(t=>t.stop());
+   if(generation.current===id){generation.current++;recorder.current=null;fail(u.noMic)}
+  }
  }
  const state=busy?'working':stage==='error'?'error':stage==='success'?'success':'idle';
- const label=recording?u.stop:pending?u.permission:busy?u.processing:selected?(takes.length===2?u.replaceFile:u.addFile):takes.length===0?u.first:takes.length===1?u.second:u.replace;
+ const label=recording?u.stop:pending?u.cancelMic:busy?u.processing:selected?(takes.length===2?u.replaceFile:u.addFile):takes.length===0?u.first:takes.length===1?u.second:u.replace;
  return <div data-capability="speak" data-operation="tool-spec" data-state={state} data-error={error?"audio_error":undefined}><ToolFrame label={u.questions} state={state} error="audio_error" className="practice">
   <div className="setup"><label>{u.setLabel} <span className="select-wrap"><select data-tool-input="set" disabled={busy} value={set} onChange={e=>{const v=e.target.value as keyof typeof sets;go(positions.current[v],v)}}><option value="places">{u.places}</option><option value="skills">{u.skills}</option></select></span></label>
    <div className="parts" aria-label={u.progress} role="group">{[1,2,3].map(i=><span key={i} aria-current={part===i?'step':undefined}>{u.part} {i}</span>)}</div>
@@ -71,8 +104,8 @@ export default function Recorder({u}:{u:UiStrings}){
    {part===2&&<p>{u.prepGuide} {!busy&&<button className="quiet" onClick={()=>prepare(prep===null?60:null)}>{prep===null?u.startPrep:`${clock(prep)} ${u.stopPrep}`}</button>}</p>}
   </div>
   {selected&&<div className="picked-file">{selected.name} <button className="quiet" disabled={busy} onClick={()=>{pick(undefined);warn('');step('idle')}}>{u.removeFile}</button></div>}
-  <PrimaryAction data-jtbd-action data-tool-primary onClick={record} disabled={!ready||stage==='processing'} aria-busy={pending||stage==='processing'} aria-label={label}>{!busy&&<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg>}{label}</PrimaryAction>
-  {busy&&<div className="in-progress">{pending?<button type="button" className="quiet" onClick={()=>{generation.current++;step('idle')}}>{u.cancelMic}</button>:recording?<>{u.live} {clock(elapsed)}{part===2&&elapsed>=120?u.timeUp:''}</>:u.processing}<progress aria-label={u.progress} {...(recording?{max:[30,120,60][part-1],value:elapsed}:{})}/></div>}
+  <PrimaryAction data-jtbd-action data-tool-primary onClick={record} disabled={!ready||stage==='processing'} aria-busy={stage==='processing'} aria-label={label}>{!busy&&<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg>}{label}</PrimaryAction>
+  {busy&&<div className="in-progress">{pending?<span role="status">{u.permission}</span>:recording?<>{u.live} {clock(elapsed)}{part===2&&elapsed>=120?u.timeUp:''}</>:u.processing}<progress aria-label={u.progress} {...(recording?{max:[30,120,60][part-1],value:elapsed}:{})}/></div>}
   {error&&<p role="alert" className="failure">{error}</p>}
   <div className="takes" data-tool-output="answer" aria-live="polite">{takes.map((take,i)=><Player key={take.url} busy={busy} take={take} second={i===1} u={u} longest={Math.max(...takes.map(t=>t.seconds))} fail={()=>fail(u.cantPlay)}/>)}</div>
   <div className="prompt-controls">
