@@ -1,0 +1,61 @@
+{
+  "title": "Ielts Speaking Mock Test | Privacy Policy",
+  "description": "See how microphone recordings, account details and payments are handled and how to make a privacy request.",
+  "h1": "Privacy policy",
+  "heroText": "This policy explains what stays in your browser and what information is processed when you sign in or pay.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "practice-data",
+      "title": "Recordings and settings",
+      "body": "Your browser keeps both takes with their prompt while you practise. You can move between questions without losing either answer. Reloading or closing the page clears this practice session."
+    },
+    {
+      "id": "account-data",
+      "title": "Sign-in and payments",
+      "body": "Free practice needs no account. Review Plus isn’t for sale. If accounts open, the sign-in provider will process your email for access, receipts and notices. We’ll keep account information while the account is open and delete it on request, subject to applicable law.",
+      "items": [
+        {
+          "title": "Card details",
+          "body": "A hosted payment provider would handle payment details. We don’t collect or store card numbers. See [pricing](/pricing/) and the [terms of use](/terms/)."
+        },
+        {
+          "title": "Support requests",
+          "body": "We store the email address and message you send so the site owner can investigate and reply."
+        }
+      ]
+    },
+    {
+      "id": "your-choices",
+      "title": "Your privacy choices",
+      "body": "[Contact the owner](/contact/) to access, correct or delete personal information. The [cookie policy](/cookies/) explains how to manage browser data."
+    },
+    {
+      "id": "your-files",
+      "title": "Your files",
+      "body": "The recorder processes files on your device without uploading them. We count anonymous activity such as whether processing succeeded, never the file name or its contents."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Privacy",
+            "item": "https://site.example/privacy/"
+          }
+        ]
+      }
+    ]
+  }
+}

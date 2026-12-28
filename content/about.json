@@ -1,0 +1,46 @@
+{
+  "title": "Ielts Speaking Mock Test | About",
+  "description": "See who runs this independent speaking practice tool and how it pairs each recording with its question.",
+  "h1": "About Ielts Speaking Mock Test",
+  "heroText": "This site is for IELTS candidates who want to rehearse aloud when they don’t have a practice partner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "Hear what changed",
+      "body": "Try [the speaking mock test](/#tool) with a question about where you live. Your browser pairs your first recording with that prompt. Record again with one specific detail about your neighbourhood, then play both takes to hear the difference. Read [how recordings stay local](/privacy/)."
+    },
+    {
+      "id": "scope",
+      "title": "Practice, not assessment",
+      "body": "The prompts are original rehearsal questions, not material from live exams. You decide which answer sounds clearer. The recorder doesn’t assign a band score."
+    },
+    {
+      "id": "ownership",
+      "title": "Who runs the site",
+      "body": "Ielts Speaking Mock Test is run independently by its owner. It has no affiliation with IELTS or its test providers. [Contact the owner](/contact/) about the questions or the recorder."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "About",
+            "item": "https://site.example/about/"
+          }
+        ]
+      }
+    ]
+  }
+}

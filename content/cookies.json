@@ -1,0 +1,35 @@
+{
+  "title": "Cookie Policy — Ielts Speaking Mock Test",
+  "description": "Cookie Policy for Ielts Speaking Mock Test: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Ielts Speaking Mock Test. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookies",
+      "title": "What your browser stores",
+      "body": "We don’t use non-essential cookies. If we introduce analytics or advertising cookies, we’ll update this policy and ask for consent first.",
+      "items": [
+        {
+          "title": "Anonymous counts",
+          "body": "The live site counts page views and clicks without cookies, device storage or visitor and session IDs. We don’t link these counts together or to you. Browsers that send Do Not Track or Global Privacy Control are excluded."
+        },
+        {
+          "title": "Microphone permission",
+          "body": "Clearing cookies doesn’t necessarily revoke microphone access. Open your browser’s site settings to change that permission or remove site data."
+        }
+      ]
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Independent practice",
+      "body": "This unofficial site has no affiliation with or endorsement from IELTS or its test providers. All trademarks belong to their respective owners."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-26"
+  }
+}

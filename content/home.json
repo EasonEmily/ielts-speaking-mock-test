@@ -1,0 +1,126 @@
+{
+  "title": "Ielts Speaking Mock Test | Free Online Practice",
+  "description": "Try Ielts Speaking Mock Test free without an account. Record all three parts, then replay your answers and compare a second take of any prompt.",
+  "h1": "Ielts Speaking Mock Test",
+  "heroText": "Use Ielts Speaking Mock Test to practise a full round for free without an account. Keep one active session and up to two takes per prompt. Start a fresh round whenever you want more practice.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "mock-test",
+      "title": "Practise all three parts",
+      "body": "Choose Places and travel or Skills and learning. Press Record first answer, allow microphone access, then stop when you finish speaking. Use Next prompt to move through five questions in the set. Here’s how to approach each part.",
+      "items": [
+        {
+          "title": "Part 1: Familiar topics",
+          "body": "Start with a direct answer. For ‘Where do you live?’, name your town or neighbourhood, then describe something a visitor would notice on your street. Leave out your exact address."
+        },
+        {
+          "title": "Part 2: A longer answer",
+          "body": "Start the one-minute preparation timer. For the place you enjoyed visiting, note a location, a moment and a feeling. Use those notes to speak for one to two minutes without reading a script."
+        },
+        {
+          "title": "Part 3: Broader discussion",
+          "body": "Move from your visit to the people who live there. How do crowds affect the local shops? Would residents who work outside tourism see things differently? Give a reason for your view."
+        }
+      ]
+    },
+    {
+      "id": "practice-and-review",
+      "title": "Improve one answer",
+      "body": "Play your answer while the question is still in front of you. Drag along the waveform to hear a difficult passage again. You’re listening for a specific change, not a transcript or a band score.",
+      "steps": [
+        {
+          "title": "Pick a detail to add",
+          "body": "Suppose you said ‘I liked the market’ and moved on. What made it memorable? Try describing how a stallholder showed you how to choose a ripe mango."
+        },
+        {
+          "title": "Record a second take",
+          "body": "Answer the same question again. Play each take separately and listen for the difference. For another try, replace the second take. Your first stays available as a reference."
+        }
+      ],
+      "items": [
+        {
+          "title": "Check the exam format",
+          "body": "Compare this short rehearsal with the [IELTS Speaking format](https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-speaking). The [IELTS Academic samples](https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test) also explain what Academic and General Training share."
+        }
+      ]
+    },
+    {
+      "id": "start-practice",
+      "title": "Try a prompt set",
+      "body": "[Record an answer](#tool)"
+    }
+  ],
+  "faq": [
+    {
+      "question": "What if the browser can’t hear me?",
+      "answer": "Check that your microphone is connected and not muted. If you blocked access earlier, open the site permissions in your browser, allow the microphone and try again."
+    },
+    {
+      "question": "Can I use a recording I already have?",
+      "answer": "Yes. Choose audio file, select a recording such as a WAV or MP3, then add it to the current prompt. Remove file lets you change your mind before adding it."
+    },
+    {
+      "question": "Can I practise with a partner?",
+      "answer": "Ask them to listen without interrupting and tell you the main point they heard. If it’s different from what you intended, change your opening sentence on the second take."
+    },
+    {
+      "question": "How do I get back to an earlier answer?",
+      "answer": "Use Previous prompt. After the last question, First prompt takes you back to the start. Listen before reloading or leaving the page because the recordings only last for this session."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Ielts Speaking Mock Test",
+        "url": "https://site.example/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What if the browser can’t hear me?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check that the microphone is connected and not muted. If you previously blocked access, check this site’s permissions in your browser before trying again."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I practise without headphones?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Headphones are optional for listening back. If you can’t hear playback, check that the browser tab isn’t muted and that sound is going to the expected speakers or headphones."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use this with a practice partner?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Ask your partner to listen without interrupting, then have them tell you the main point they heard. If they heard a different point from the one you meant to make, revise how you open the answer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I do if I lose my place while speaking?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pause briefly and pick up with your next point. In a long answer about a trip, for instance, move from what you did to what surprised you instead of restarting the whole story."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

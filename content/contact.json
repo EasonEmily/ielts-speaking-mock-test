@@ -1,0 +1,47 @@
+{
+  "title": "Ielts Speaking Mock Test | Contact",
+  "description": "Use the contact form for help with a practice session, a subscription or a privacy request.",
+  "h1": "Contact",
+  "heroText": "Use this form to tell the site owner what you need. Include an email address for the reply.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "Choose the details that fit your question. You don’t need to send a recording.",
+      "items": [
+        {
+          "title": "Recording or playback",
+          "body": "Name your device, browser and prompt. Say which button you pressed and what you saw or heard next."
+        },
+        {
+          "title": "Practice suggestion",
+          "body": "Tell us which part you’re practising and where you got stuck."
+        },
+        {
+          "title": "Unexpected charge",
+          "body": "Include the purchase email and receipt reference, but never your card details."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Identify the information involved and what you want us to do with it. See our [privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "support-scope",
+      "title": "Official exam questions",
+      "body": "For bookings, scores or test-day arrangements, contact your exam provider directly."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "name": "Contact",
+        "url": "https://site.example/contact/"
+      }
+    ]
+  }
+}

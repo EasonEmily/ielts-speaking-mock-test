@@ -1,0 +1,159 @@
+{
+  "title": "Ielts Speaking Mock Test | Practice Pricing",
+  "description": "Practise all three parts for free and compare two takes per prompt. See how the planned Review Plus features would extend session review.",
+  "h1": "Speaking practice pricing",
+  "heroText": "Record and compare answers for free. Review Plus is coming soon and isn’t available to buy yet.",
+  "ctas": [
+    {
+      "label": "Start free practice",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Practice and review",
+      "body": "Both plans allow two takes per prompt. The difference is how long you can keep them.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "**$0** Record all three parts and listen back in this tab. No account or card needed."
+        },
+        {
+          "title": "Review Plus",
+          "body": "**$7 a month** Recommended for a short stretch of practice. Find a past answer and compare it with this week’s attempt."
+        },
+        {
+          "title": "Review Plus",
+          "body": "**$5.83 a month** Billed $70 yearly. Save 16.7% with the same history and export limits as monthly billing."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What you can keep",
+      "body": "",
+      "table": {
+        "caption": "Review options by plan",
+        "columns": [
+          "After practice",
+          "Free",
+          "Review Plus"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Sessions available for review",
+              "1 active session",
+              "Up to 90 saved sessions on this device"
+            ]
+          },
+          {
+            "cells": [
+              "Add completed tests to history",
+              "Not included",
+              "30 per month"
+            ]
+          },
+          {
+            "cells": [
+              "Find a past answer by date, test set or question",
+              "Not included",
+              "Included"
+            ]
+          },
+          {
+            "cells": [
+              "Export a single-session review",
+              "Not included",
+              "10 per month"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing and delivery",
+      "body": "If you see a charge you don’t recognise, [contact the site](/contact/) with the date and receipt reference. Leave out your card details."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I reserve Review Plus?",
+      "answer": "No. There’s no deposit, paid trial or subscription to start today. When sales open, check the delivery date before paying. The refund policy covers missed delivery."
+    },
+    {
+      "question": "Will my free practice start a subscription?",
+      "answer": "No. You can record and replay answers without entering payment details. A paid plan would require a separate purchase at hosted checkout."
+    },
+    {
+      "question": "How will renewal work?",
+      "answer": "Monthly or yearly payments will renew until cancelled. Cancel before the next billing date to stop renewal and keep access for the rest of the paid period."
+    },
+    {
+      "question": "Will the history follow me to a new phone?",
+      "answer": "No. Review Plus is designed to keep recordings on the device where you made them. It won’t move your audio between browsers or devices."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When will I get the paid features?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You’ll see the delivery date before you pay. If we miss it, you’ll receive a refund under the refund policy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does renewal work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your subscription renews at the rate and interval shown for your plan until you cancel. Hosted checkout shows the amount due today and any tax."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I stop renewal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel from your account before the next charge. Your paid access continues until the end of the period you’ve paid for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will signing in move my recordings to another device?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. For details on what your account stores, read the privacy policy."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

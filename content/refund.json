@@ -1,0 +1,35 @@
+{
+  "title": "Refund Policy — Ielts Speaking Mock Test",
+  "description": "Refund Policy for Ielts Speaking Mock Test: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Ielts Speaking Mock Test. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "refund",
+      "title": "Check a charge",
+      "body": "The speaking test is free and Review Plus isn’t on sale. If you see an unexpected charge, send the date, amount and purchase email. Leave out your card details.",
+      "items": [
+        {
+          "title": "Refund eligibility",
+          "body": "Request a full refund within 14 days of a charge if you haven’t used the paid allowance for that period. Used periods or allowances aren’t refundable unless the law requires it. If a fault on our side prevents paid use, ask for a proportional refund. Your statutory consumer rights still apply."
+        },
+        {
+          "title": "Billing and cancellation",
+          "body": "For subscriptions, a hosted provider shows prices and taxes at checkout and handles card details. We never see or store them. Subscriptions bill in advance and renew until cancelled. Cancel through your account at any time to stop future charges and keep access through the paid period."
+        }
+      ]
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Official exam fees",
+      "body": "This independent practice site isn’t affiliated with or endorsed by IELTS or its test providers. Contact your exam provider about booking refunds. All trademarks belong to their owners."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-26"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "title": "Ielts Speaking Mock Test | Terms of Use",
+  "description": "Read the rules for using this independent rehearsal tool and the terms that apply to paid review plans.",
+  "h1": "Terms of use",
+  "heroText": "These terms apply to your use of Ielts Speaking Mock Test and any subscription you buy.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Permission to record",
+      "body": "Only record or choose audio you have permission to use. Don’t interfere with the service or try to access someone else’s account. Misuse may result in suspension or loss of access."
+    },
+    {
+      "id": "payments",
+      "title": "Subscriptions and refunds",
+      "body": "The recorder is free. Review Plus isn’t available to buy. See [pricing](/pricing/) for plan details and the [refund policy](/refund/) for eligibility and how to report a charge."
+    },
+    {
+      "id": "boundaries",
+      "title": "Practice and liability",
+      "body": "This independent site has no affiliation with IELTS or its test providers. We provide the recorder as available for rehearsal. We can’t guarantee uninterrupted access or any particular exam result.",
+      "items": [
+        {
+          "title": "Your rights",
+          "body": "To the extent permitted by law, the site isn’t liable for indirect losses from use. These terms don’t limit consumer rights that can’t legally be waived."
+        },
+        {
+          "title": "Questions about use",
+          "body": "See the [privacy policy](/privacy/) for data handling or [contact the owner](/contact/) about these terms or billing."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Terms",
+            "item": "https://site.example/terms/"
+          }
+        ]
+      }
+    ]
+  }
+}
