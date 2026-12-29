@@ -10,7 +10,7 @@ export default function CueCardsPage({ config, content, route }: NativeRouteProp
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
-      <main id="main" className="paper about">
+      <main id="main" className="paper lesson" data-layout="feature">
         <article>
           <header className="paper-title">
             <h1>{h1}</h1>

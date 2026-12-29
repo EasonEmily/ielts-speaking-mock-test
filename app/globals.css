@@ -88,12 +88,20 @@ button:disabled,select:disabled{cursor:not-allowed;opacity:.55}
 .paper{max-width:1160px;margin:auto;padding:clamp(24px,5vw,72px) 20px;font-size:18px;line-height:1.6;text-wrap:pretty}
 .paper-title{max-width:76ch;margin:0 auto clamp(32px,5vw,64px);text-align:center}.paper-title h1{font-size:clamp(40px,5vw,72px);line-height:1.04;margin-bottom:20px;letter-spacing:-.025em}.paper h2{font-size:clamp(28px,3vw,38px);line-height:1.12;margin-bottom:14px}.paper p a,.policy nav a{font-weight:650;text-decoration:underline;text-underline-offset:4px}.paper a:hover:not(.practice-action){color:#600526}
 .paper section{padding:0;margin:0 0 40px}.paper:not(.lesson) section>div{padding:0;max-width:100%;display:block}.paper:not(.lesson) section p{max-width:76ch}.paper section p+*{margin-top:20px}
-.rules,.billing,.session-notes{max-width:82ch;margin:auto}.rules,.billing section:first-child,.session-notes section:first-child,.inbox,.rate,.browser-note article,.policy article{border-radius:24px;background:white;padding:clamp(22px,3vw,44px)}.rules section:last-of-type,.browser-note section:last-of-type,.policy section:last-of-type{margin-bottom:16px}
+.lesson{max-width:none;margin:0;padding-inline:0}
+.lesson>.paper-title{grid-column:feature;inline-size:min(100%,var(--ss-feature,72rem));margin-inline:auto}
+.lesson .session-notes{grid-column:1 / -1;display:contents}
+.lesson .session-notes>.ss-section{grid-column:feature;display:block;min-width:0}
+@media(min-width:64rem){
+.lesson .session-notes>.ss-section>.ss-container{display:grid;grid-template-columns:minmax(0,80ch) minmax(16rem,1fr);column-gap:clamp(32px,4vw,64px);align-content:start;width:100%;max-width:none;margin-inline:0}
+.lesson .session-notes>.ss-section>.ss-container>*{grid-column:1;min-width:0}
+}
+.rules,.billing{max-width:82ch;margin:auto}.session-notes{max-width:none;margin:0}.rules,.billing section:first-child,.session-notes section:first-child,.inbox,.rate,.browser-note article,.policy article{border-radius:24px;background:white;padding:clamp(22px,3vw,44px)}.rules section:last-of-type,.browser-note section:last-of-type,.policy section:last-of-type{margin-bottom:16px}
 .correspond,.browser-note{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}.policy{max-width:86ch;margin-inline:auto}.policy nav a{display:block;padding:10px 0}.browser-note .paper-title{text-align:left}.inbox,.inbox label{display:grid;gap:8px;font-weight:650}.inbox{gap:20px}.inbox input,.inbox textarea{padding:14px;width:100%;min-width:0;font-weight:400}.inbox p:empty{display:none}
 .practice-action{display:inline-flex;justify-content:center;align-items:center;min-height:56px;padding:12px 24px;background:var(--accent);color:white;border-radius:12px;text-decoration:none;font-weight:700}.practice-action:hover{background:#971039}.practice-action:active{background:#740b2d}
 .rate{display:flex;flex-direction:column;gap:16px;font-variant-numeric:tabular-nums}.rate h3{font-size:32px;line-height:1.1}.rate:not(:first-child){background:var(--surface-alt)}.rate :last-child{margin-top:auto}.pricing table{width:100%;background:white;text-align:left;border-collapse:collapse}.pricing table :is(th,td){padding:16px}.pricing tr:nth-child(even){background:var(--surface-alt)}.pricing thead{background:var(--text);color:white}.pricing caption{text-align:left;padding-bottom:12px}.pricing .ss-scroll{overflow:auto}.paper .ss-faq{margin-top:32px}
 @media(max-width:780px){.correspond,.browser-note{grid-template-columns:minmax(0,1fr)}.browser-note .paper-title{margin:0}.pricing table{min-width:580px}}
-.lesson{max-width:none;margin-inline:0;padding-inline:0}.lesson h3{font-size:22px;line-height:1.2;margin:28px 0 8px}.lesson ol{padding-left:1.4em;list-style:decimal}.lesson>div+div{margin-top:52px}.lesson>div:last-child section{margin-top:40px}
+.lesson h3{font-size:22px;line-height:1.2;margin:28px 0 8px}.lesson ol{padding-left:1.4em;list-style:decimal}
 
 .paper .ss-faq{border:0}.paper .ss-faq-item{border:0;padding-inline:20px;border-radius:16px;background:white;margin-block:10px;display:flow-root}
 .paper .ss-faq-item summary:hover{color:#00624d;text-decoration:underline}
