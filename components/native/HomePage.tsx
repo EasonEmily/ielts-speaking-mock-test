@@ -9,6 +9,7 @@ export default function HomePage({config,content,route}:NativeRouteProps){
  const t=uiStringsFor(config.language);
  return <><SiteHeader config={config} currentPath={route.path}/><main id="main">
  <HeroTool title={content.h1} id="tool"><Recorder u={t}/></HeroTool>
+ <p className="home-path">{content.ctas.map((cta,i)=><a key={cta.href} className={i===0||cta.primary?'practice-action':'quiet'} href={cta.href}>{cta.label}</a>)}</p>
  <div className="reading"><Sample u={t}/></div>
  <div className="reading"><p>{renderCopy(content.heroText || '')}</p></div>
  <div className="paper lesson">{content.sections.map((s,i)=><div key={s.id}>

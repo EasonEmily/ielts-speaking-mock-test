@@ -3,7 +3,17 @@
   "description": "Try Ielts Speaking Mock Test free without an account. Record all three parts, then replay your answers and compare a second take of any prompt.",
   "h1": "Ielts Speaking Mock Test",
   "heroText": "Use Ielts Speaking Mock Test to practise a full round for free without an account. Keep one active session and up to two takes per prompt. Start a fresh round whenever you want more practice.",
-  "ctas": [],
+  "ctas": [
+    {
+      "label": "Record first answer",
+      "href": "#tool",
+      "primary": true
+    },
+    {
+      "label": "See practice pricing",
+      "href": "/pricing/"
+    }
+  ],
   "sections": [
     {
       "id": "mock-test",

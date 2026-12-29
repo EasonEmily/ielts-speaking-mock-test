@@ -139,7 +139,7 @@ export default function Recorder({u}:{u:UiStrings}){
   <div className="takes" data-tool-output="answer" aria-live="polite">{takes.map((take,i)=><Player key={take.url} busy={busy} take={take} second={i===1} u={u} longest={Math.max(...takes.map(t=>t.seconds))} fail={()=>fail(u.cantPlay)}/>)}</div>
   <div className="prompt-controls">
    {index>0&&<button type="button" className="quiet" disabled={busy} onClick={()=>go(index-1)}>{u.previous}</button>}
-   <label className="quiet choose-audio">{u.file}<input type="file" accept="audio/*" data-tool-input="audio" disabled={busy} onChange={e=>{const file=e.target.files?.[0];if(file){halt();pick(file);prepare(null);warn('');step('idle')};e.target.value=''}}/></label>
+   <label className="choose-audio">{u.file}<input type="file" accept="audio/*" data-tool-input="audio" disabled={busy} onChange={e=>{const file=e.target.files?.[0];if(file){halt();pick(file);prepare(null);warn('');step('idle')};e.target.value=''}}/></label>
    <button type="button" className="quiet" disabled={busy} onClick={()=>go((index+1)%5)}>{index===4?u.restart:u.next}</button>
   </div>
   {!busy&&!takes.length&&<p className="privacy-hint">{u.local}</p>}
