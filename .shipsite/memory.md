@@ -17,7 +17,7 @@ _(none yet)_
 - 2026-12-26 · 同题重答保留原录音，两次独立播放暂停，免费且无需登录。 — why: 练习价值在于听出具体变化，不是估分；切题前封存录音避免串题。 (from run_a7a9882e-099-design)
 
 ## Open issues
-_(none yet)_
+- 2026-12-28 · QA keeps finding: route-1:jtbd-e2e-failed:tool-spec:speak:sample:two-takes:acceptance_failed:speak:two-takes: click "Stop recording": nothing on the page matches it, 10 s after the step before (the page never drew it) — why: it blocked 5 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 5×] (from run_2e3d8cb1-d68)
 
 ## Lessons
 _(none yet)_

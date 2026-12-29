@@ -237,12 +237,27 @@
       "copyContractRef": "copy:339834aa951d5309a295809c899b12993f959e03a677a17823301829ef47da82",
       "verdict": "not_applicable",
       "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/ielts-speaking-cue-cards/",
+      "contentKey": "ielts-speaking-cue-cards",
+      "role": "guide",
+      "title": "IELTS speaking cue cards: one-minute prep",
+      "description": "Learn the Part 2 cue card minute: note a place, a moment and a feeling, speak for one to two minutes, then replay and record a second take on the free mock.",
+      "index": true,
+      "navLabel": "Cue cards",
+      "lastModified": "2026-12-29",
+      "canonical": "/ielts-speaking-cue-cards/"
     }
   ],
   "nav": [
     {
       "label": "Practice",
       "href": "/"
+    },
+    {
+      "label": "Cue cards",
+      "href": "/ielts-speaking-cue-cards/"
     },
     {
       "label": "Pricing",
@@ -825,6 +840,10 @@
         {
           "label": "Practice",
           "href": "/"
+        },
+        {
+          "label": "Cue cards",
+          "href": "/ielts-speaking-cue-cards/"
         },
         {
           "label": "Pricing",
