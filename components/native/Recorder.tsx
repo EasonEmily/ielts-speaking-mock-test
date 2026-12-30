@@ -34,6 +34,7 @@ export default function Recorder({u}:{u:UiStrings}){
  const key=set+index,takes=answers[key]||[],part=index<2?1:index===2?2:3;
  const recording=stage==='recording',pending=stage==='permission',busy=recording||pending||stage==='processing';
  const recorder=useRef<MediaRecorder|null>(null),generation=useRef(0),urls=useRef(new Set<string>());
+ const audioPicker=useRef<HTMLInputElement>(null);
  const stopCapture=useRef<(()=>void)|null>(null);
  const positions=useRef({places:0,skills:0});
  useEffect(()=>()=>{generation.current++;if(recorder.current)release(recorder.current);urls.current.forEach(url=>URL.revokeObjectURL(url))},[]);
@@ -139,7 +140,8 @@ export default function Recorder({u}:{u:UiStrings}){
   <div className="takes" data-tool-output="answer" aria-live="polite">{takes.map((take,i)=><Player key={take.url} busy={busy} take={take} second={i===1} u={u} longest={Math.max(...takes.map(t=>t.seconds))} fail={()=>fail(u.cantPlay)}/>)}</div>
   <div className="prompt-controls">
    {index>0&&<button type="button" className="quiet" disabled={busy} onClick={()=>go(index-1)}>{u.previous}</button>}
-   <label className="choose-audio">{u.file}<input type="file" accept="audio/*" data-tool-input="audio" disabled={busy} onChange={e=>{const file=e.target.files?.[0];if(file){halt();pick(file);prepare(null);warn('');step('idle')};e.target.value=''}}/></label>
+   <button type="button" className="choose-audio" disabled={busy} onClick={()=>audioPicker.current?.click()}>{u.file}</button>
+   <input ref={audioPicker} hidden aria-label={u.file} type="file" accept="audio/*" data-tool-input="audio" disabled={busy} onChange={e=>{const file=e.target.files?.[0];if(file){halt();pick(file);prepare(null);warn('');step('idle')};e.target.value=''}}/>
    <button type="button" className="quiet" disabled={busy} onClick={()=>go((index+1)%5)}>{index===4?u.restart:u.next}</button>
   </div>
   {!busy&&!takes.length&&<p className="privacy-hint">{u.local}</p>}
