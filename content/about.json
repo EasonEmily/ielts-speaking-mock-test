@@ -1,24 +1,39 @@
 {
-  "title": "Ielts Speaking Mock Test | About",
-  "description": "See who runs this independent speaking practice tool and how it pairs each recording with its question.",
-  "h1": "About Ielts Speaking Mock Test",
+  "title": "About IELTS Speaking Mock Test",
+  "description": "Compare two answers to the same question and hear what changed. IELTS Speaking Mock Test is an independent tool for self-review, not scoring.",
+  "h1": "About IELTS Speaking Mock Test",
   "heroText": "This site is for IELTS candidates who want to rehearse aloud when they don’t have a practice partner.",
   "ctas": [],
   "sections": [
     {
       "id": "how-it-works",
-      "title": "Hear what changed",
-      "body": "Try [the speaking mock test](/#tool) with a question about where you live. Your browser pairs your first recording with that prompt. Record again with one specific detail about your neighbourhood, then play both takes to hear the difference. Read [how recordings stay local](/privacy/)."
+      "title": "Where do you live?",
+      "body": "Your browser pairs each recording with its question. Here are two ways to answer the same question.",
+      "items": [
+        {
+          "title": "First take",
+          "body": "I live in a quiet neighbourhood."
+        },
+        {
+          "title": "Second take",
+          "body": "I live in a quiet neighbourhood. After six, all I hear is the bread seller’s bicycle bell."
+        }
+      ]
+    },
+    {
+      "id": "self-review",
+      "title": "What changed?",
+      "body": "First, check directness. Does the opening sentence answer the question? Both takes do. Then listen for a vivid detail. The bicycle bell lets you hear how quiet the street is. Try adding one detail of your own when you record again. Read [how recordings stay local](/privacy/)."
     },
     {
       "id": "scope",
       "title": "Practice, not assessment",
-      "body": "The prompts are original rehearsal questions, not material from live exams. You decide which answer sounds clearer. The recorder doesn’t assign a band score."
+      "body": "The prompts are original practice questions, not material from live exams. You decide which answer sounds clearer. The recorder doesn’t assign a band score."
     },
     {
       "id": "ownership",
       "title": "Who runs the site",
-      "body": "Ielts Speaking Mock Test is run independently by its owner. It has no affiliation with IELTS or its test providers. [Contact the owner](/contact/) about the questions or the recorder."
+      "body": "IELTS Speaking Mock Test is run independently by its owner. It has no affiliation with IELTS or its test providers. [Contact the owner](/contact/) about the questions or the recorder."
     }
   ],
   "schema": {

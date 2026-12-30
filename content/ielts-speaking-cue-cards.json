@@ -17,6 +17,11 @@
       "body": "The cue card this page uses is the one already on the home mock: a place you enjoyed visiting. You do not need another card, and this guide does not add one.\n\nThe useful answer is not a speech you wrote in advance. It is three notes you can glance at, then a short talk that names the place, one thing that happened, and why it stayed with you. The home page already uses that shape: a market, a stallholder showing you how to choose a ripe mango, and the feeling that made the visit memorable.\n\nOpen the [free mock](/) when you want to record it. Choose Places and travel, allow the microphone, and wait until Part 2. The card appears there, with a one-minute preparation timer that is not recorded. Use that minute for the notes below, speak for one to two minutes, replay with the card still visible, and keep a second take of the same prompt. The first take stays available so you can hear the change.\n\nA script fails that minute. One minute is long enough to choose a story and mark a few anchors. It is not long enough to draft sentences you can perform. If the note is already a full sentence, you will read it. Shorten it until a glance is enough."
     },
     {
+      "id": "part-2-cue-card",
+      "title": "Part 2 is the cue card",
+      "body": "A script fails the minute for a practical reason. One minute is long enough to choose a story and mark a few anchors. It is not long enough to draft sentences you can perform. If you spend the minute writing a paragraph, you either run out of time before the last line or look down and read. Reading sounds flat. It also leaves you stuck when you lose your place, because the next sentence was supposed to be on the page, not in your head.\n\nNotes work because they are prompts for speech, not lines of speech. A useful note is a word or a short phrase you can glance at and then look up from. You decide the order while you are talking. That is the skill this part is for: holding a short talk together without a partner and without a written essay.\n\nThink of the minute as choosing, not composing. You pick the story, you mark what must be said, and you leave the sentences for your voice. If a note is already a full sentence, shorten it until a glance is enough. If you cannot tell the story without reading, the note is still a script."
+    },
+    {
       "id": "one-minute-notes",
       "title": "One-minute notes: market · choosing a mango · surprised",
       "body": "During the preparation minute, write only these three lines. They match the detail the home mock already asks you to add when a first answer only says you liked the market.\n\nWhy these three. The place stops you wandering. The moment gives you something that happened, so you are not describing a postcard. The feeling gives you a reason the visit stayed with you. If you note three places, you will tour them and never arrive. If you note only a feeling, you will repeat that you were happy and run out of detail.\n\nOrder them the way you will speak, but do not write the joins. Place first, so the listener knows where they are. Moment second, so something happens. Feeling last, so the talk closes. Say the joins out loud: how you came to be there, what you noticed, why that feeling fits.\n\nLikely mistakes. Writing the answer in full sentences under the three headings, so you read instead of speak. Adding a ticket price, a date, or a list of stall names the card did not ask you to inventory. Noting a second place in case you run out. A spare place only invites a tour. The mock will not swap this prompt for a card you found elsewhere.",
@@ -39,6 +44,25 @@
       "id": "spoken-opening",
       "title": "From three notes to a spoken opening",
       "body": "When the speaking window opens, do not read the three lines. Say the place in one breath, then the moment, then the feeling, and let the joins be spoken rather than written.\n\nA spoken opening that follows the notes sounds like this. I went to a market I had not planned to stop at. A stallholder showed me how to choose a ripe mango, pressing near the stem and looking at the colour. I had only meant to look, and I was surprised that one small instruction made the visit stay with me.\n\nThat is not a script to memorise. It is the shape the three notes already have. If you wrote the sentences down during the minute, you would spend the minute copying and the answer reading. Glance at “market”, “choosing a mango”, and “surprised”, and say the joins.\n\nWhat to leave out of the opening. The name of every stall. How much the mango cost. A second place you might mention if you run short. The card asked for a place you enjoyed visiting, not a tour and not a receipt. One place, one thing that happened, one reason it stayed."
+    },
+    {
+      "id": "place-moment-feeling",
+      "title": "Note a place, a moment and a feeling",
+      "body": "Why these three, and not a cloud of adjectives or a timeline of the whole day. The place stops you wandering. The moment gives you something that happened, so you are not describing a postcard. The feeling gives you a reason the visit stayed with you, which is what tells a listener the thought has landed. If you note three places, you will tour them and never arrive. If you note only a feeling, you will repeat that you were happy and run out of detail. If you note a feeling with no moment, the talk becomes a mood with nowhere to stand.\n\nWorked input. The card is a place you enjoyed visiting. You do not need a famous destination. You need one you can picture without inventing. For this walkthrough the notes are the three lines below. They are a candidate's own memory, used to show the shape of a good minute, not a model answer stored in the tool.\n\nWhy those choices. The place is specific enough that you will not confuse it with another library. The moment is one slice, not the journey there, the lunch after, and the bus home. The feeling is one word plus a contrast, so you can say why it mattered without writing a speech. Leave out anything that does not serve those three. A ticket price, a date, or a list of book titles becomes a list you will try to read, and the minute is wasted on facts the card did not ask you to inventory.\n\nOrder the notes the way you will speak them, but do not write the joins. Place first, so the listener knows where they are. Moment second, so something happens. Feeling last, so the talk closes instead of stopping. You can say the joins when you are speaking: how you came to be there, what you noticed, why that feeling fits. Those joins are easier out loud than on paper.",
+      "items": [
+        {
+          "title": "Place",
+          "body": "The city library on the corner near the station, not the campus one."
+        },
+        {
+          "title": "Moment",
+          "body": "A wet afternoon, a window seat, and the minute I stopped checking the time."
+        },
+        {
+          "title": "Feeling",
+          "body": "Relief. The week had been loud, and this room was not."
+        }
+      ]
     },
     {
       "id": "record-part-2",
@@ -68,9 +92,33 @@
       ]
     },
     {
+      "id": "start-the-timer",
+      "title": "Start the preparation timer on the home mock",
+      "body": "On the home mock, choose Places and travel or Skills and learning, allow the microphone, and start the preparation timer. Preparation is not recorded.\n\nThe topic choice is the set the mock builds the round from. Places and travel is the set that fits the visiting example in the previous section. Skills and learning is the other set the tool already shows. Pick one of those two. Do not hunt this page for a third set, and do not paste a card into the mock. There is no field for a card you brought with you. If you wanted a different prompt, that prompt is not part of this round.\n\nAllow the microphone when the browser asks. That permission is what lets a later take exist in the tab. If you dismiss the prompt, the mock cannot store an answer for you to replay. Allow it before you rely on the timer. You are letting this browser keep the take, not handing the audio to an examiner by clicking allow.\n\nThen start the preparation timer when the card is in front of you. Use that stretch only for the notes. Say nothing you hope to keep, because preparation is not recorded. Silence here is not a missed answer. It is the point of the minute. If you rehearse the talk out loud while the timer is running, that rehearsal disappears when the speaking window starts, and you have spent the minute performing for an empty file.\n\nA reliable order is: choose the set, allow the microphone, read the card, write the three notes, and wait for the speaking window. Do not reverse it. If you wait to allow the microphone until you feel ready to speak, the permission dialog can cover the card and eat the minute. If you start talking as soon as the card appears, you skip the only stretch that is meant to be silent.\n\nLikely mistake: treating the timer as a countdown you must fill with muttering. Mouthing a draft does not save it. Another mistake is changing sets after you have already pictured a story. Choose once, then meet the card that set gives you. Switching sets to chase an easier card is how people leave the mock and go looking for cards this tool does not show."
+    },
+    {
       "id": "replay-and-second-take",
       "title": "Replay with the card still visible",
       "body": "After the first take, play it back while the cue card is still on screen. Listen for whether the place, the mango moment, and the surprise are all there, in that order, without a tour of other stalls.\n\nA second take of the same prompt is the point of the round. Do not replace the first recording. Keep it, then record again from the same three notes. If the first take wandered into prices or stall names, the second take should drop those and stay with the stallholder and the ripe mango.\n\nThe mock will not swap this prompt for a different card. If you want another place, that is a later round, not a note you add during this minute."
+    },
+    {
+      "id": "record-replay-second-take",
+      "title": "Record, replay, then keep a second take",
+      "body": "Checked output, using the library notes from the walkthrough. When the speaking window opens, talk from the three notes. Open by naming the library and the corner near the station. Spend the middle on the wet afternoon and the window seat, including the minute you stopped checking the time. Close on relief, and say what the week had been like so the feeling has a contrast. Do not read the three lines as a list. If you hear yourself say \"place, moment, feeling\" as headings, you are still reading. Turn each note into a sentence only as you speak it.\n\nThen replay, and keep the card visible while you listen. You are checking whether the talk followed the notes and the card, not whether it sounded impressive in the abstract. Listen for one gap, in this order, and stop when you find it.\n\nThe place never gets a name. The talk starts with a promise to describe a place and never says which library. The moment is missing. You describe the building and skip the wet afternoon and the window seat, so nothing happens. The feeling is a label with no contrast. You say you felt relief and move on, so a listener cannot tell relief from what.\n\nFix only the first gap you hear. If the place was missing, the second take opens with the library and keeps the rest. If the place was clear but the moment vanished, the second take spends the middle on the window seat. If those two were clear and the ending was only the word relief, the second take keeps the story and adds the loud week. Do not rewrite all three at once. A second take that changes everything is a new speech, and you cannot hear what the one change did.\n\nThe first take stays available so you can play the two one after the other against the same card. You do not need to trim either recording to line them up. The question on screen is the alignment. Leave the first take in place even if the second is the one you prefer. Hearing the weaker opening next to the clearer one is how you know the change worked.\n\nLikely mistake: replaying with the card covered, then judging the talk by what you meant rather than by what the card asked. A fluent talk that never answers the card is the gap to fix. Another mistake is listening only to the second take and deciding the first no longer matters. The comparison needs both. A third mistake is starting a different prompt because the first take felt awkward. Stay on the same prompt. The awkward take is the one the second take is there to answer.",
+      "items": [
+        {
+          "title": "What you record",
+          "body": "A talk that names the library, stays inside the wet-afternoon window seat, and ends on relief set against a loud week."
+        },
+        {
+          "title": "What you check",
+          "body": "With the card still visible, find the first missing piece: the place unnamed, the moment skipped, or the feeling left as a bare label."
+        },
+        {
+          "title": "What the second take changes",
+          "body": "One gap only. The first recording remains so you can hear that single change against the same prompt."
+        }
+      ]
     },
     {
       "id": "free-round",
@@ -94,6 +142,14 @@
     {
       "question": "Does the second take replace the first?",
       "answer": "No. The first take stays available so you can hear the change against the second take of the same prompt."
+    },
+    {
+      "question": "Do I need a partner to time the minute or to tell me how I did?",
+      "answer": "No. The home mock runs the preparation timer and keeps both takes so you can hear the difference yourself. This round is built for practising alone. A partner is not required to start, to time the card, or to decide whether the second take fixed the gap you heard."
+    },
+    {
+      "question": "What if I already have a story memorised before the card appears?",
+      "answer": "Leave it unused until the card is on screen. If it fits the prompt the mock has just shown, reduce it to a place, a moment and a feeling and speak from those notes. If it does not fit, drop it. A complete story that ignores the card still misses the task, and the replay will show that faster than a script you already like."
     }
   ]
 }

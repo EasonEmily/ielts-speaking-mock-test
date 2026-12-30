@@ -76,14 +76,14 @@
     {
       "path": "/about/",
       "contentKey": "about",
-      "title": "Ielts Speaking Mock Test | About",
-      "description": "See who runs this independent speaking practice tool and how it pairs each recording with its question.",
-      "index": false,
+      "title": "About IELTS Speaking Mock Test",
+      "description": "Compare two answers to the same question and hear what changed. IELTS Speaking Mock Test is an independent tool for self-review, not scoring.",
+      "index": true,
       "canonical": "/about/",
       "navLabel": "About",
       "role": "about",
       "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
+      "indexPolicy": "index",
       "publicExposure": true,
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/about/",
@@ -99,7 +99,7 @@
       ],
       "copyContractRef": "copy:216f45c82f6c068033aedca65453cfd386e65b318519012b32190cf50ff17a4d",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-26"
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/privacy/",
@@ -882,6 +882,7 @@
     }
   ],
   "footerNote": "Independent practice site. Not affiliated with IELTS or its owners.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -890,6 +891,5 @@
     ],
     "reviewPricing": true
   },
-  "attribution": false,
   "googleSiteVerification": "lra6PS17duaPFnFMQRXwBbv3MDdpccl1oM42oA1bccM"
 }
