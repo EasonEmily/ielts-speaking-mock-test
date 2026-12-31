@@ -1,3 +1,4 @@
+import {handleShipsiteAuth} from './lib/shipsite-auth.mjs';
 import {previewAuth} from './backend/preview.mjs';
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -213,7 +214,8 @@ export default {
     }
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
-    const api = await previewAuth(request,env) ?? await handleShipsiteRelay(request,env);
+    const auth = env.SHIPSITE_ENVIRONMENT === 'production' ? handleShipsiteAuth : previewAuth;
+    const api = await auth(request,env) ?? await handleShipsiteRelay(request,env);
     if(api) return api;
     // The bridge handler returns null before its bindings arrive.
     const path = new URL(request.url).pathname;

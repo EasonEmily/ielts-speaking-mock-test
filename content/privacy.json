@@ -13,7 +13,7 @@
     {
       "id": "account-data",
       "title": "Sign-in and payments",
-      "body": "Free practice needs no account. Review Plus isn’t for sale. If accounts open, the sign-in provider will process your email for access, receipts and notices. We’ll keep account information while the account is open and delete it on request, subject to applicable law.",
+      "body": "Free practice needs no account. Review Plus isn’t for sale. Google sign-in is optional. If you sign in, we use your Google user ID and email address to identify your account, along with your name and profile picture if provided. A session cookie keeps you signed in. Your recordings stay in your browser, even when you sign in. We’ll keep account information while the account is open and delete it on request, subject to applicable law.",
       "items": [
         {
           "title": "Card details",
