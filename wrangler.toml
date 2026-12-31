@@ -67,6 +67,9 @@ SHIPSITE_PROJECT_ID="prj_ff27190c-6e2"
 WAFFO_STORE_ID="STO_4NhitcynVhzuuoFR1da5Gf"
 NEXT_PUBLIC_SITE_URL = "https://ieltsspeakingmocktest.online"
 SHIPSITE_ENVIRONMENT = "production"
+WAFFO_PRODUCT_REVIEW="PROD_3YmgLYrsJBJzg3AaXTMgfN"
+WAFFO_PRODUCT_REVIEW_YEAR="PROD_7kj6fgfOAe8QRKJXKUNZiB"
+PUBLIC_SALES="off"
 
 [[env.preview.d1_databases]]
 binding = "DB"
