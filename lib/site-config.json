@@ -75,6 +75,16 @@
       "lastModified": "2026-12-26"
     },
     {
+      "path": "/new-page/",
+      "contentKey": "new-page",
+      "role": "guide",
+      "title": "IELTS Speaking Part 1 Questions and Sample Answers",
+      "description": "Practise Part 1 questions about home, study, work, leisure and food. Edit a short answer, then compare two recordings for detail and relevance.",
+      "index": true,
+      "navLabel": "Part 1 questions",
+      "canonical": "/new-page/"
+    },
+    {
       "path": "/about/",
       "contentKey": "about",
       "title": "About IELTS Speaking Mock Test",
@@ -841,6 +851,10 @@
         {
           "label": "Practice",
           "href": "/"
+        },
+        {
+          "label": "Part 1 questions",
+          "href": "/new-page/"
         },
         {
           "label": "Cue cards",

@@ -17,6 +17,7 @@ export default function HomePage({config,content,route}:NativeRouteProps){
  <Section title={s.title} id={s.id}><p>{renderCopy(s.body||'')}</p>
  {s.steps?.length?<ol>{s.steps.map(item=><li key={item.title}><h3>{item.title}</h3><p>{renderCopy(item.body||'')}</p></li>)}</ol>:null}
  {s.items?.map((item,index)=><div key={item.title}><h3>{item.title}</h3><p>{renderCopy(item.body||'')}</p>
+ {s.id==="mock-test" && index===0 && <p><a href="/new-page/">Edit a Part 1 answer and practise by topic</a></p>}
  {s.id==="mock-test" && index===2 && <ShopExample/>}</div>)}
  </Section></div>)}</div>
  </main><SiteFooter config={config}/></>
