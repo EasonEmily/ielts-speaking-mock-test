@@ -736,9 +736,9 @@
       "Run a selected three-part IELTS Speaking prompt set with microphone recording, then play back each answer and record a second take of any prompt for side-by-side playback."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -884,14 +884,6 @@
   ],
   "footerNote": "Independent practice site. Not affiliated with IELTS or its owners.",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ],
-    "reviewPricing": true
-  },
   "analyticsTags": {
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
