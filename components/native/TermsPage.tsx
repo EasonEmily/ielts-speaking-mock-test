@@ -8,6 +8,6 @@ export default function TermsPage({config,content,route}:NativeRouteProps){
  const t=uiStringsFor(config.language);
  const {sections,h1,heroText}=content;
  return <><SiteHeader config={config} currentPath={route.path}/><main id="main" className="paper terms">
- <header className="paper-title"><h1>{h1}</h1><p>{renderCopy(heroText||'')}</p></header><article className="rules">{sections.map(s=><Section id={s.id} key={s.id} title={s.title}><p>{renderCopy(s.body||'')}</p>{s.items?.map(item=><div key={item.title}><h3>{item.title}</h3><p>{renderCopy(item.body)}</p></div>)}</Section>)}<a className="quiet" href="/#tool">{t.returnPractice}</a></article>
+ <header className="paper-title"><h1>{h1}</h1><p>{renderCopy(heroText||'')}</p></header><article className="rules">{sections.map(s=><Section id={s.id} key={s.id} title={s.title}><p>{renderCopy(s.body||'')}</p>{s.items?.map(item=><div key={item.title}><h3>{item.title}</h3><p>{renderCopy(item.body)}</p></div>)}</Section>)}<a className="quiet" href="/#tool">{t.returnPractice}</a><p>Contact: {config.contactEmail && <a href={`mailto:${config.contactEmail}`} style={{overflowWrap:"anywhere"}}>{config.contactEmail}</a>}</p></article>
  </main><SiteFooter config={config}/></>
 }
