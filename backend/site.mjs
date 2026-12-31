@@ -1,3 +1,4 @@
+import {pay} from './pay.mjs';
 const json=(obj,status=200)=>Response.json(obj,{status,headers:{'Cache-Control':'no-store'}});
 const err=(status,error)=>json({ok:false,error},status);
 const id=()=>crypto.randomUUID().replaceAll('-','').slice(0,16);
@@ -31,10 +32,7 @@ async function events(data,req,db){
 export async function siteApi(req,env){
  const url=new URL(req.url),p=url.pathname;
  if(!p.startsWith('/api/'))return null;
- if(p==='/api/pay/status')return json({keysBound:false,ready:false,mode:'setup',project:env.SHIPSITE_PROJECT_ID,products:[]});
- if(p==='/api/pay/plan')return json({ok:true,plan:'free',tier:'free',limits:{active_sessions:1,takes_per_prompt:2},active:false,payment_connected:false,delivery:{status:'not_purchased',due_at:null,refund_path:'/refund/'},expires_at:null});
- if(p==='/api/pay/return')return err(400,'invalid_return');
- if(p.startsWith('/api/pay/'))return err(503,'waffo_not_connected');
+ if(p.startsWith('/api/pay/'))return pay(req,env);
  if(!['/api/_site/events','/api/_site/contact'].includes(p))return err(404,'not_found');
  if(req.method!=='POST')return err(405,'method_not_allowed');
  if(req.headers.has('Origin')&&req.headers.get('Origin')!==url.origin||req.headers.get('Sec-Fetch-Site')==='cross-site')return err(403,'invalid_origin');
