@@ -1,5 +1,6 @@
 import {handleShipsiteAuth} from '../lib/shipsite-auth.mjs';
 
+import {identity,active} from './orders.mjs';
 const review={usage_per_month:30,history_sessions:90,exports_per_month:10,takes_per_prompt:2};
 export const plans={free:{active_sessions:1,takes_per_prompt:2},review,'review-year':review};
 export const json=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'private, no-store'}});
@@ -18,5 +19,11 @@ export async function previewAuth(request,env){
  if(!await tester(request,env))return null;
  const response=await handleShipsiteAuth(request,env);
  if(response?.ok&&new URL(request.url).pathname==='/api/auth/config')return json({...await response.json(),tester:true});
+ if(response?.ok&&new URL(request.url).pathname==='/api/auth/me'){
+  const account=await response.json();
+  const buyer=account.signedIn&&account.user?.email?await identity(env,account.user.email):null;
+  const row=buyer&&env.DB?await active(env,buyer).catch(()=>null):null;
+  return json({...account,plan:row?.tier||'free',subscription:row?{status:'active',plan:row.tier}:null});
+ }
  return response;
 }

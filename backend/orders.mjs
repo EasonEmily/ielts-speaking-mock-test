@@ -33,3 +33,10 @@ export async function grant(env,row,order,until){
  .bind(order,until,row.ref,row.session,row.buyer,env.SHIPSITE_PROJECT_ID,env.WAFFO_STORE_ID,row.tier,row.period,row.product,row.cents).run();
  return result.meta.changes===1;
 }
+export async function identity(env,email){
+ const input=new TextEncoder().encode(JSON.stringify([env.SHIPSITE_PROJECT_ID,email]));
+ return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',input)),n=>n.toString(16).padStart(2,'0')).join('');
+}
+export function active(env,buyer){
+ return env.DB.prepare(`SELECT * FROM preview_orders WHERE project=? AND store=? AND buyer=? AND mode='test' AND provider_order IS NOT NULL AND valid_until>? ORDER BY valid_until DESC LIMIT 1`).bind(env.SHIPSITE_PROJECT_ID,env.WAFFO_STORE_ID,buyer,Date.now()).first();
+}
