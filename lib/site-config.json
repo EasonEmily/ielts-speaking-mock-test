@@ -249,6 +249,18 @@
       "navLabel": "Cue cards",
       "lastModified": "2026-12-29",
       "canonical": "/ielts-speaking-cue-cards/"
+    },
+    {
+      "path": "/new-page/",
+      "contentKey": "new-page",
+      "title": "IELTS Speaking Practice: How to Review Your Own Recording",
+      "description": "Replay a saved IELTS Speaking answer, mark when you hear the place and a specific detail, then check the same points in your second take.",
+      "index": true,
+      "canonical": "/new-page/",
+      "navLabel": "Review a recording",
+      "role": "guide",
+      "indexPolicy": "index",
+      "publicExposure": true
     }
   ],
   "nav": [
@@ -845,6 +857,10 @@
         {
           "label": "Cue cards",
           "href": "/ielts-speaking-cue-cards/"
+        },
+        {
+          "label": "Review a recording",
+          "href": "/new-page/"
         },
         {
           "label": "Pricing",

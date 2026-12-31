@@ -1,0 +1,54 @@
+{
+  "title": "IELTS Speaking Practice: How to Review Your Own Recording",
+  "h1": "IELTS Speaking Practice: How to Review Your Own Recording",
+  "description": "Replay a saved IELTS Speaking answer, mark when you hear the place and a specific detail, then check the same points in your second take.",
+  "sections": [
+    {
+      "id":"alone", "title":"Can I practise alone with a saved answer?",
+      "body":"Yes. After one play, put the phone down and imagine someone has just come into the room. What could you tell them about the speaker? Try saying it in the third person: ‘She lives in a flat near a station.’ If you find yourself adding ‘I think it’s in York because I know she works there’, you’ve caught yourself using information that might be missing from the recording.",
+      "items":[
+        {"title":"Give yourself a little distance", "body":"A file you recorded a few days ago can be particularly useful. You may have forgotten the phrases you planned to use. With a fresh recording, take a break and put away your outline. If you’re looking at ‘near the river’ on paper, it’s surprisingly easy to hear those words in a stretch of speech where only ‘near’ comes through clearly."},
+        {"title":"Pick one exchange", "body":"If you saved a whole interview, start just before the question and stop when the next one begins. An explanation later in the conversation can make an earlier reply seem much clearer in hindsight. Give yourself only what a listener would have heard by the end of that reply. For a long file, jot down the start time so you can find it again without listening through the introduction."},
+        {"title":"Decide what you can judge", "body":"You can check whether you named a place, connected two ideas or made a contrast audible. You can’t reliably predict how a stranger would hear a familiar name. Leave a question mark beside anything you recognised through background noise. The player gives you a clock and a way to replay the evidence. It doesn’t transcribe your speech or calculate an IELTS band score."}
+      ]
+    },
+    {
+      "id":"match", "title":"Match your recording to the original question",
+      "body":"Find the exact wording in the audio or your practice notes. ‘Where do you live?’, ‘Where did you grow up?’ and ‘What do you like about your neighbourhood?’ could all lead to a story about the same street. The first asks for a current location, the second points to your past and the third needs an opinion. A vivid description of your childhood garden might leave two of those questions unanswered.",
+      "items":[
+        {"title":"Find the prompt before adding the file", "body":"Use the recorder link above to open the home page in another tab. Check the question on screen before you select any audio. For the exercise here, look for ‘Where do you live?’ in Part 1. If your exact question isn’t available, keep the original wording beside you and record the retry in your usual voice recorder. Comparing answers to different questions makes it hard to tell whether your change worked."},
+        {"title":"Check the sound, not just the filename", "body":"A file called Home might be an answer about your ideal house. Listen for the opening words and check the ending too. A clipped final sentence could explain why the detail is hard to catch. If the recording cuts off, make a note of that before deciding to change the way you speak. For personal safety, a town or a general area is enough for this exercise; leave out your full address."},
+        {"title":"Keep the first take available", "body":"On a prompt with no takes yet, use Choose audio file, select your saved answer and press Add recorded answer. Wait for Play answer and listen to the beginning. Use Remove file to clear the selection before switching to the microphone. Check that the first player is still there. If your browser can’t import the file or the first player is missing, play the original in your device’s audio app and use the home recorder for the new answer alone."}
+      ]
+    },
+    {
+      "id":"listen", "title":"First listen: what did the listener actually learn?",
+      "body":"Let the answer run at normal speed without stopping. Try to finish two sentences: ‘The speaker lives …’ and ‘One thing I know about that place is …’. Keep the answers short. A blank is useful. It tells you where to spend your next listen. Now go back and pause as soon as each sentence becomes possible to finish.",
+      "items":[
+        {"title":"0.94 seconds · the location", "body":"In the synthetic clip above, the first phrase ends with ‘York’ about 0.94 seconds from the start. Up to ‘I live in’, you knew what kind of information was coming but couldn’t yet locate the speaker. Try pausing before the town name, then just after it. That difference is what Mark place is for. Your mark may come a little later because it takes time to press pause."},
+        {"title":"4.13 seconds · the detail", "body":"The next phrase begins about 1.33 seconds in. You hear ‘My flat is a five-minute walk from the station.’ By about 4.13 seconds you have the destination as well as the walking time. If you stopped at ‘a five-minute walk’, you’d still have to ask ‘From where?’ Mark detail when the relationship makes sense. These times belong to this file, not a target pace for your answer."},
+        {"title":"Make your own pair of marks", "body":"Choose your own recording above. This replaces the example and clears its note. Listen for the words you used, even if the detail comes first. Perhaps you say ‘right by the football ground’ before naming the city. A listener who knows the city may recognise the ground immediately. Someone else may only understand where it is once you add the city name. Record the moment that made it clear to you."},
+        {"title":"Separate an unclear sound from a missing idea", "body":"Replay the uncertain stretch with a few words on either side. If you hear the answer on the second pass, write down which word needed the extra listen. If you hear ‘it’s very convenient’ clearly but still don’t know what’s nearby, pronunciation practice won’t supply that fact. Choose a real errand you can describe instead, such as walking to the shops after work."}
+      ]
+    },
+    {
+      "id":"edit", "title":"Edit one listening note before you try again",
+      "body":"Use the note to make a small decision you can test by ear. Give yourself a cue rather than a complete script. ‘Be more fluent’ leaves you with dozens of choices while you’re speaking. ‘I heard the station but missed the walking time. Say the number clearly’ tells you exactly what to listen for afterwards.",
+      "items":[
+        {"title":"If two places compete", "body":"Suppose you hear ‘I’m from Leeds, but I moved for work and my parents are still there.’ You can name the family’s city, yet you don’t know where the speaker lives now. A useful note is ‘Lead with my present town; mention Leeds only if it helps.’ On the retry you could begin ‘I live in Bristol now.’ Decide whether the move adds anything before continuing."},
+        {"title":"If the detail sounds vague", "body":"Try replacing a judgement with the experience behind it. For ‘It’s a lovely area’, ask yourself what you would show a friend on their first visit. Perhaps the bakery downstairs opens before you leave for work. The note could simply say ‘What I smell on the stairs in the morning.’ You can keep the adjective if the next words help someone picture why you chose it."},
+        {"title":"If the words run together", "body":"Keep the same facts and try a natural break after the town name. Resist the temptation to slow every syllable or exaggerate every ending. Say the answer once while looking away from the screen. If you forget the wording but remember the point, your cue is doing its job. Keep this tab open while you record; the marks and note are temporary."}
+      ]
+    },
+    {
+      "id":"compare", "title":"Replay both answers and check what changed",
+      "body":"Return to the same question in the recorder tab. With your imported answer in the first player, choose Record second take. Allow microphone access, wait for the recording indicator and answer out loud. Press Stop recording when you finish. Use roughly the same microphone distance and playback volume as before so a louder recording doesn’t get mistaken for a clearer explanation.",
+      "items":[
+        {"title":"Check the place in both takes", "body":"Play the first answer up to your place mark. Pause it. Start Play second take from the beginning and stop as soon as you can name the current location. Tick the place box in this guide only if the new answer makes that clear. An earlier town name isn’t necessarily an improvement: ‘I used to live in Bristol’ still leaves the present open."},
+        {"title":"Check the detail independently", "body":"Listen to both endings. Could you tell a friend how far the flat is from the station, or what the speaker passes on the way home? Tick the detail box if you can repeat the specific fact from the retry. If you hear ‘five’ but can’t tell whether it means minutes on foot or miles by car, leave it open. The missing unit gives you a precise next step."},
+        {"title":"Did the change solve your problem?", "body":"Read your note once more. If you wanted the walking time to come through and you can now repeat it after one play, keep that change. If you gained the time but lost the location, bring back the short opening from your first answer. If both were clear all along, move on to a different question. A longer answer would only give you more to check."}
+      ]
+    }
+  ],
+  "ctas": []
+}

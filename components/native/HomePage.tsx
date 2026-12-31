@@ -10,7 +10,7 @@ export default function HomePage({config,content,route}:NativeRouteProps){
  return <><SiteHeader config={config} currentPath={route.path}/><main id="main">
  <HeroTool title={content.h1} id="tool"><p>Record, replay and try again.</p><Recorder u={t}/></HeroTool>
  <p className="home-path">{content.ctas.map((cta,i)=><a key={cta.href} className={i===0||cta.primary?'practice-action':'quiet'} href={cta.href}>{cta.label}</a>)}</p>
- <div className="reading"><Sample u={t}/></div>
+ <div className="reading"><Sample u={t}/><p><a href="/new-page/">How to review your own recording</a></p></div>
  <div className="reading"><p>{renderCopy(content.heroText || '')}</p></div>
  <div className="paper lesson">{content.sections.map((s,i)=><div key={s.id}>
  {i===content.sections.length-1&&<Faq items={content.faq||[]}/>}
