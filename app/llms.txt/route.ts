@@ -30,6 +30,8 @@ export async function GET(): Promise<Response> {
     "",
     `> ${inline(siteConfig.description)}`,
     "",
+    "Search engines and AI crawlers are welcome on public pages. Please follow robots.txt.",
+    "",
     zh ? "## 页面" : "## Pages",
     "",
     ...pages,

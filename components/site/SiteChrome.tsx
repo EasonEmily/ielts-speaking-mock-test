@@ -15,7 +15,7 @@ export function SiteHeader({config}:Props){
 }
 export function SiteFooter({config}:Props){
  const t=uiStringsFor(config.language);
- return <Footer smallprint={<>{config.footerNote} <a href="https://shipsite.ai/">{t.credit}</a></>}>
+ return <Footer smallprint={<>{config.contactEmail && <a href={`mailto:${config.contactEmail}`} style={{overflowWrap:"anywhere"}}>{config.contactEmail}</a>} {config.footerNote} <a href="https://shipsite.ai/">{t.credit}</a></>}>
  {config.footerGroups?.map(group=><div key={group.title}><h2>{group.title}</h2>{group.links.map(link=><a key={link.href} href={link.href}>{link.label}</a>)}</div>)}
  </Footer>
 }
