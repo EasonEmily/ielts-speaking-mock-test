@@ -6,7 +6,7 @@ export function PreviewControls({tier,fallback=null}:{tier?:'review'|'review-yea
  useEffect(()=>{
   const controller=new AbortController();
   fetch(tier?'/api/pay/status':'/api/auth/config',{cache:'no-store',signal:controller.signal})
-   .then(r=>r.ok?r.json():null).then(s=>setEnabled(tier?s?.ready===true && s.mode==='test' && !!s.products?.[tier]:s?.tester===true && s.sign_in_ready===true)).catch(()=>{});
+   .then(r=>r.ok?r.json():null).then(s=>setEnabled(tier?s?.ready===true && s.tester===true && s.keysBound===true && s.mode==='test' && !!s.products?.[tier]:s?.tester===true && s.sign_in_ready===true)).catch(()=>{});
   return ()=>controller.abort();
  },[tier]);
  if(!enabled)return fallback;
