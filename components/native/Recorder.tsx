@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
+import {Reviews} from './Reviews';
 import {PrimaryAction,ToolFrame} from '@/components/Layout';
 import type {UiStrings} from '@/lib/ui-strings';
 import {decodeTake,type Take} from './audio';
@@ -145,6 +146,7 @@ export default function Recorder({u}:{u:UiStrings}){
    <button type="button" className="quiet" disabled={busy} onClick={()=>go((index+1)%5)}>{index===4?u.restart:u.next}</button>
   </div>
   {!busy&&!takes.length&&<p className="privacy-hint">{u.local}</p>}
+ <Reviews questions={sets[set]} answers={sets[set].map((_,i)=>answers[set+i]||[])} busy={busy}/>
  </ToolFrame></div>
 }
 

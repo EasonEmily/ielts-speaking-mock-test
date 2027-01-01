@@ -21,7 +21,7 @@ export async function previewAuth(request,env){
  if(response?.ok&&new URL(request.url).pathname==='/api/auth/config')return json({...await response.json(),tester:true});
  if(response?.ok&&new URL(request.url).pathname==='/api/auth/me'){
   const account=await response.json();
-  const buyer=account.signedIn&&account.user?.email?await identity(env,account.user.email):null;
+  const buyer=account.signedIn?await identity(env,request):null;
   const row=buyer&&env.DB?await active(env,buyer).catch(()=>null):null;
   return json({...account,plan:row?.tier||'free',subscription:row?{status:'active',plan:row.tier}:null});
  }
