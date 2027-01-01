@@ -19,6 +19,9 @@ async function contact(data,req,db){
 }
 async function events(data,req,db){
  const {name,path}=data;
+ // Device recordings finish locally. A usage reservation or client report
+ // cannot establish delivery; trial_task is reserved for server settlement.
+ if(name==='trial_task')return err(400,'invalid_request');
  if(typeof name!=='string'||!/^([a-z][a-z0-9_]{1,39})$/.test(name)||!cleanPath(path)||/^(purchase|refund|checkout_started|checkout_completed)$/.test(name))return err(400,'invalid_request');
  const props={};
  for(const [k,v] of Object.entries(data.props||{})){
