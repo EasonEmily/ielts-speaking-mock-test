@@ -74,13 +74,33 @@ function signedOutOptions(): Promise<Account> {
     }).catch(() => unavailable);
 }
 
+async function refreshMenuPlan(account: Extract<Account, { status: "signed-in" }>): Promise<void> {
+  try {
+    const response = await fetch("/api/pay/plan", {
+      mode: "same-origin", credentials: "same-origin", cache: "no-store", headers: { accept: "application/json" },
+    });
+    if (!response.ok) return;
+    const data = await response.json();
+    if (current === account && data?.ok === true && data.paid === true &&
+        data.active === true && data.payment_connected === true &&
+        (data.plan === "review" || data.plan === "review-year")) {
+      publish({ ...account, plan: data.plan, subscription: true });
+    }
+  } catch { /* A failed plan lookup must not change the signed-in account. */ }
+}
+
 async function readAccount(): Promise<void> {
   const readiness = signedOutOptions();
   if (hasSessionHint()) {
     try {
       const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
       const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
-      if (signedIn) { publish({ status: "signed-in", ...signedIn }); return; }
+      if (signedIn) {
+        const account: Account = { status: "signed-in", ...signedIn };
+        publish(account);
+        void refreshMenuPlan(account);
+        return;
+      }
       if (response.status === 401) clearSessionHint();
     } catch { /* read as signed out */ }
   }
@@ -319,7 +339,10 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   }
 
   const { user, plan, subscription } = account;
-  const shownPlan = planName?.(plan) ?? (plan === "free" ? "Free" : plan.charAt(0).toUpperCase() + plan.slice(1));
+  const shownPlan = planName?.(plan) ?? (
+    plan === "review" || plan === "review-year" ? "Review Plus" :
+    plan === "free" ? "Free" : plan.charAt(0).toUpperCase() + plan.slice(1)
+  );
   const items = (
     <>
       <p style={look.meta}>{user.email}<br />{words.plan(shownPlan)}</p>
