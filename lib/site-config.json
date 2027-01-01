@@ -249,6 +249,16 @@
       "navLabel": "Cue cards",
       "lastModified": "2026-12-29",
       "canonical": "/ielts-speaking-cue-cards/"
+    },
+    {
+      "path": "/new-page/",
+      "contentKey": "new-page",
+      "role": "guide",
+      "title": "IELTS Speaking Practice With a Partner | Two-take sheet",
+      "description": "Learn how to practise IELTS Speaking with a partner. Record the same Part 2 card twice and compare what your listener heard with what they guessed.",
+      "index": true,
+      "navLabel": "Partner practice",
+      "canonical": "/new-page/"
     }
   ],
   "nav": [
@@ -845,6 +855,10 @@
         {
           "label": "Cue cards",
           "href": "/ielts-speaking-cue-cards/"
+        },
+        {
+          "label": "Partner practice",
+          "href": "/new-page/"
         },
         {
           "label": "Pricing",
