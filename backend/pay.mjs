@@ -4,6 +4,42 @@ import {WaffoPancake,verifyWebhook} from '@waffo/pancake-ts';
 import {json,plans,tester,previewAuth} from './preview.mjs';
 import {refresh,delivery,checkPrice} from './settlement.mjs';
 
+// Per isolate, retain only a configuration fingerprint and a short-lived
+// price verdict. Never reuse the verdict for checkout or for preview.
+let priceProbe;
+async function statusPrices(env,client,products){
+ const verify=async()=>{
+  try{
+   const api=client();
+   return await checkPrice(env,api,'review') && await checkPrice(env,api,'review-year');
+  }catch{return false;}
+ };
+ if(env.SHIPSITE_ENVIRONMENT!=='production')return verify();
+ const bytes=new TextEncoder().encode(JSON.stringify([env.SHIPSITE_PROJECT_ID,env.WAFFO_STORE_ID,
+  products.review,products['review-year'],env.PAYMENT_MERCHANT_ID,env.PAYMENT_PRIVATE_KEY]));
+ const fingerprint=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).join('.');
+ if(priceProbe?.fingerprint===fingerprint && Date.now()<priceProbe.expires){
+  return priceProbe.pending??priceProbe.valid;
+ }
+ const probe={fingerprint,expires:Date.now()+30000,pending:verify()};
+ priceProbe=probe;
+ probe.valid=await probe.pending;
+ delete probe.pending;
+ return probe.valid;
+}
+
+async function preflight(env,auth,client,products){
+ try{
+  if(!products.review||!products['review-year']||products.review===products['review-year'])return false;
+  const config=await auth('config');
+  if(!config?.ok||(await config.json()).sign_in_ready!==true)return false;
+  // Resolve required columns even on empty tables without reading buyer data.
+  await env.DB.prepare('SELECT ref,project,store,mode,buyer,tier,period,product,cents,currency,session,period_no,stopped,provider_order,valid_until,created FROM review_orders LIMIT 0').first();
+  await env.DB.prepare('SELECT buyer,month,action,operation FROM review_usage LIMIT 0').first();
+  return await statusPrices(env,client,products);
+ }catch{return false;}
+}
+
 function redirect(target){
  const url=new URL(target);
  if(url.protocol!=='https:')throw Error('Unsafe redirect');
@@ -37,13 +73,9 @@ export async function pay(request,env){
  const selling=configured&&(!live||env.PUBLIC_SALES==='on');
  const auth=async endpoint=>(live?handleShipsiteAuth:previewAuth)(new Request(new URL('/api/auth/'+endpoint,url),{headers:request.headers}),env);
  if(path==='/api/pay/status'){
-  const config=configured?await auth('config'):null;
-  let ready=selling&&!!(config?.ok&&(await config.json()).sign_in_ready&&products.review&&products['review-year']&&products.review!==products['review-year']);
-  if(ready)try{
-   await env.DB.prepare('SELECT ref FROM review_orders LIMIT 1').first();
-   for(const tier of Object.keys(products))if(!await checkPrice(env,client(),tier))ready=false;
-  }catch{ready=false;}
-  return json({keysBound,mode,project,products,ready,tester:!live&&allowed});
+  const preflightReady=configured&&await preflight(env,auth,client,products);
+  const ready=selling&&preflightReady;
+  return json({keysBound,mode,project,products,preflightReady,ready,tester:!live&&allowed});
  }
  const html=request.headers.get('accept')?.includes('text/html');
  const back=()=>Response.redirect(new URL('/pricing/',url),302);
