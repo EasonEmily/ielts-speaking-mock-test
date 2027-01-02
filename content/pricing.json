@@ -82,7 +82,7 @@
   "faq": [
     {
       "question": "Can I reserve Review Plus?",
-      "answer": "No. There’s no deposit, paid trial or subscription to start today. When sales open, check the delivery date before paying. The refund policy covers missed delivery."
+      "answer": "No. There’s no deposit, paid trial or subscription to start today. When sales open, sign in with Google to continue to hosted checkout."
     },
     {
       "question": "Will my free practice start a subscription?",
@@ -90,7 +90,7 @@
     },
     {
       "question": "How will renewal work?",
-      "answer": "Monthly or yearly payments will renew until cancelled. Cancel before the next billing date to stop renewal and keep access for the rest of the paid period."
+      "answer": "Review Plus renews automatically at USD 7 per month or USD 70 per year. To stop renewal, sign in and choose Manage subscription in your account menu before the next billing date. You keep access through the paid period."
     },
     {
       "question": "Will the history follow me to a new phone?",
@@ -122,34 +122,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "When will I get the paid features?",
+            "name": "Can I reserve Review Plus?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You’ll see the delivery date before you pay. If we miss it, you’ll receive a refund under the refund policy."
+              "text": "No. There’s no deposit, paid trial or subscription to start today. When sales open, sign in with Google to continue to hosted checkout."
             }
           },
           {
             "@type": "Question",
-            "name": "How does renewal work?",
+            "name": "Will my free practice start a subscription?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Your subscription renews at the rate and interval shown for your plan until you cancel. Hosted checkout shows the amount due today and any tax."
+              "text": "No. You can record and replay answers without entering payment details. A paid plan would require a separate purchase at hosted checkout."
             }
           },
           {
             "@type": "Question",
-            "name": "How do I stop renewal?",
+            "name": "How will renewal work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel from your account before the next charge. Your paid access continues until the end of the period you’ve paid for."
+              "text": "Review Plus renews automatically at USD 7 per month or USD 70 per year. To stop renewal, sign in and choose Manage subscription in your account menu before the next billing date. You keep access through the paid period."
             }
           },
           {
             "@type": "Question",
-            "name": "Will signing in move my recordings to another device?",
+            "name": "Will the history follow me to a new phone?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. For details on what your account stores, read the privacy policy."
+              "text": "No. Review Plus is designed to keep recordings on the device where you made them. It won’t move your audio between browsers or devices."
             }
           }
         ]

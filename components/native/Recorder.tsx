@@ -126,7 +126,8 @@ export default function Recorder({u}:{u:UiStrings}){
  }
  const state=busy?'working':stage==='error'?'error':stage==='success'?'success':'idle';
  const label=recording?u.stop:pending?u.cancelMic:busy?u.processing:selected?(takes.length===2?u.replaceFile:u.addFile):takes.length===0?u.first:takes.length===1?u.second:u.replace;
- return <div data-capability="speak" data-operation="tool-spec" data-state={state} data-error={error?"audio_error":undefined}><ToolFrame label={u.questions} state={state} error="audio_error" className="practice">
+ // ToolFrame reports task transitions. The outer capability mirrors state for the tool contract only.
+ return <div data-shipsite-manual-tasks="" data-capability="speak" data-operation="tool-spec" data-state={state} data-error={error?"audio_error":undefined}><ToolFrame label={u.questions} state={state} error="audio_error" className="practice">
   <div className="setup"><label>{u.setLabel} <span className="select-wrap"><select data-tool-input="set" disabled={busy} value={set} onChange={e=>{const v=e.target.value as keyof typeof sets;go(positions.current[v],v)}}><option value="places">{u.places}</option><option value="skills">{u.skills}</option></select></span></label>
    <div className="parts" aria-label={u.progress} role="group">{[1,2,3].map(i=><span key={i} aria-current={part===i?'step':undefined}>{u.part} {i}</span>)}</div>
   </div>
