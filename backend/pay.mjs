@@ -40,6 +40,28 @@ async function preflight(env,auth,client,products){
  }catch{return false;}
 }
 
+// Shipsite's consent-aware funnel decorates otherwise valid pricing links.
+// Attributes are optional and never control the billing tier or return URL.
+const funnelVariant = /^(?:[a-z0-9][a-z0-9_.-]{0,39}|[a-z][a-z0-9_]{2,15}:[a-z][a-z0-9_]{0,7}(?:,[a-z][a-z0-9_]{2,15}:[a-z][a-z0-9_]{0,7})*)$/;
+function validCheckoutParams(params,products,tier){
+ if(!Object.hasOwn(products,tier))return false;
+ const seen=new Set();
+ for(const [key,value] of params){
+  if(seen.has(key))return false;
+  seen.add(key);
+  if(key==='plan'||key==='offer'){
+   if(value!==tier)return false;
+  }else if(key==='moment'){
+   if(!['page','wait','limit','result','export','return'].includes(value))return false;
+  }else if(key==='sfr'){
+   if(!/^[0-9a-f]{16}$/.test(value))return false;
+  }else if(key==='variant'){
+   if(value.length>80||!funnelVariant.test(value))return false;
+  }else return false;
+ }
+ return seen.has('plan');
+}
+
 function redirect(target){
  const url=new URL(target);
  if(url.protocol!=='https:')throw Error('Unsafe redirect');
@@ -81,7 +103,7 @@ export async function pay(request,env){
  const back=()=>Response.redirect(new URL('/pricing/',url),302);
  const reject=(code,status)=>html?back():fail(code,status);
  const tier=url.searchParams.get('plan');
- if(path==='/api/pay/checkout'&&(!Object.hasOwn(products,tier)||[...url.searchParams].length!==1))return reject('unknown_plan',400);
+ if(path==='/api/pay/checkout'&&!validCheckoutParams(url.searchParams,products,tier))return reject('unknown_plan',400);
  if(path==='/api/pay/checkout'&&!selling)return reject('sales_paused',403);
  const me=allowed?await auth('me'):null;
  const account=me?.ok?await me.json():null;
@@ -98,7 +120,7 @@ export async function pay(request,env){
  if(!allowed)return reject('preview_required',403);
  if(!buyer){
   const login=new URL('/api/auth/google/start',url);
-  login.searchParams.set('returnTo',url.pathname+url.search);
+  login.searchParams.set('returnTo',path==='/api/pay/checkout'?path+'?plan='+encodeURIComponent(tier):url.pathname+url.search);
   return html?redirect(login):fail('login_required',401);
  }
  if(path==='/api/pay/checkout'&&!products[tier])return reject('missing_price',409);

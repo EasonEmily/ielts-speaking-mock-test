@@ -17,7 +17,16 @@ for(const SHIPSITE_ENVIRONMENT of ['preview','production']){
  assert.equal(status.ready,false);assert.equal(status.keysBound,false);
  assert.equal((await request('checkout?plan=unknown')).status,400);
  assert.equal((await request('checkout?plan=review&interval=year')).status,400);
- for(const plan of ['review','review-year'])assert.equal((await request('checkout?plan='+plan)).status,403);
+ for(const plan of ['review','review-year']){
+  for(const suffix of ['', '&moment=page&offer='+plan,'&sfr=1234567890abcdef&offer='+plan+'&variant=a&moment=page']){
+   const r=await request('checkout?plan='+plan+suffix);
+   assert.equal(r.status,403);assert.equal((await r.json()).error,'sales_paused');
+  }
+  const other=plan==='review'?'review-year':'review';
+  for(const suffix of ['&plan='+plan,'&offer='+other,'&offer='+plan+'&offer='+plan,'&price=0','&interval=year','&moment=page&moment=page','&moment=unlisted','&sfr=invalid','&variant=','&redirect=other']){
+   assert.equal((await request('checkout?plan='+plan+suffix)).status,400);
+  }
+ }
  assert.equal((await request('webhook',{method:'POST',body:'{}'})).status,400);
  assert.equal((await (await request('plan')).json()).paid,false);
  await refresh(env,null,'wrong-buyer',crypto.randomUUID());

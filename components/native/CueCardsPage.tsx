@@ -15,6 +15,7 @@ export default function CueCardsPage({config,content,route}:NativeRouteProps){
     {s.steps?.length ? <Points ordered items={s.steps.map(item=>({title:item.title,text:renderCopy(item.body)}))} /> : null}
    </Section>)}
    {faq?.length ? <Section id="cue-card-questions" title="Questions about the cue card minute"><Faq items={faq} /></Section> : null}
+   <p><a href="/new-page/">Link your Part 2 market visit to a Part 3 discussion about residents.</a></p>
    {action ? <Closing id="record-this-cue-card" title={action.label} line="Open the free mock, choose Places and travel, and wait until Part 2." action={<a className="ss-primary" href={action.href}>{action.label}</a>} /> : null}
   </article>
  </main><SiteFooter config={config}/></>

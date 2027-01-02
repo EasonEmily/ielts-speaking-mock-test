@@ -249,6 +249,16 @@
       "navLabel": "Cue cards",
       "lastModified": "2026-12-29",
       "canonical": "/ielts-speaking-cue-cards/"
+    },
+    {
+      "path": "/new-page/",
+      "contentKey": "new-page",
+      "role": "guide",
+      "title": "IELTS Speaking Part 2 and 3 Linked Questions",
+      "description": "Turn one market visit into a personal story and a discussion about residents. Edit the answers side by side, then record and replay both travel prompts.",
+      "index": true,
+      "navLabel": "Part 2 and 3 linked questions",
+      "canonical": "/new-page/"
     }
   ],
   "nav": [
@@ -845,6 +855,10 @@
         {
           "label": "Cue cards",
           "href": "/ielts-speaking-cue-cards/"
+        },
+        {
+          "label": "Part 2 and 3 linked questions",
+          "href": "/new-page/"
         },
         {
           "label": "Pricing",
